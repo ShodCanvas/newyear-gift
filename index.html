@@ -35,7 +35,8 @@ button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;
 #env{background:none;box-shadow:none;padding:0;width:min(260px,70vw);animation:f 3s ease-in-out infinite}
 @keyframes f{50%{transform:translateY(-10px)}}
 #mute{position:fixed;right:12px;bottom:12px;z-index:9;padding:8px 14px;display:none}
-#last{position:relative;z-index:6;max-width:220px;text-shadow:0 0 16px #ff5c8a,0 2px 8px #000}
+#final{z-index:3}
+#last{position:relative;z-index:6;max-width:min(480px,90vw);padding:24px 32px;text-shadow:0 0 16px #ff5c8a,0 2px 8px #000;background:#0d102880;border-radius:18px;border:1px solid #ffe9bd55;backdrop-filter:blur(10px)}
 #moon{position:fixed;z-index:0;top:28px;right:28px;width:70px;height:70px;border-radius:50%;box-shadow:inset -18px 8px 0 #fff3cf;transform:rotate(-20deg);filter:drop-shadow(0 0 18px #fff3cf)}
 .st{position:fixed;z-index:0;width:2px;height:2px;background:#fff;border-radius:50%}
 #hills{position:fixed;z-index:0;left:0;bottom:0;width:100%;height:170px}
@@ -66,6 +67,7 @@ canvas{width:100%;height:100%}
 #hills{height:max(170px,23vh)}
 #forest{padding-bottom:max(12px,2vh)}
 #stage{bottom:max(12px,2vh)}
+body:has(#final.on){overflow:hidden}
 #zoom{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#050a1cd9}
 #ball{width:min(340px,86vw);aspect-ratio:1;border-radius:50%;display:flex;padding:40px;overflow:auto;box-shadow:0 0 60px #ffe9bd88,inset -24px -24px 60px #0008}
 #ball p{white-space:pre-line;margin:auto;font-size:25px;color:#fff;text-shadow:0 2px 8px #000,0 0 4px #000}
