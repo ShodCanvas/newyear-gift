@@ -56,9 +56,6 @@ canvas{width:100%;height:100%}
 #pad{display:grid;grid-template-columns:repeat(3,auto);gap:min(14px,1.6vh) 22px}
 #pad button{width:min(70px,9vh);aspect-ratio:1;padding:0;border-radius:50%;font:600 26px/1 system-ui,sans-serif;color:#f6efe2;background:#0d1028b3;border:1px solid #ffffff22;box-shadow:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #pad button:active{background:#ffe9bd55}
-#hills,#moon{transition:filter 2s}
-body.locked #hills{filter:blur(3px)}
-body.locked #moon{filter:blur(2px) drop-shadow(0 0 18px #fff3cf)}
 #stage{bottom:12px}
 #stage #tree{width:min(64vw,31vh);filter:blur(3px) brightness(.65) drop-shadow(0 12px 22px #0008)}
 #forest{justify-content:flex-start;gap:12px;padding:4vh 16px 12px;height:100vh;height:100dvh;min-height:0;overflow:hidden}
@@ -307,7 +304,6 @@ function draw(){
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = "lighter";
   for (const f of snow) {
-    f.y = (f.y + f.r*.0006) % 1;
     dot(f.x*cv.width, f.y*cv.height, f.r*.7, "#fff", .6);
   }
   for (const k of rockets) {
@@ -400,8 +396,6 @@ async function approach(){
   const move = tree.animate([
     {transform:`translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.width / to.width})`, opacity:.35},
     {transform:"none", opacity:1}], {duration:opt.duration, easing:opt.easing});
-  // мир расходится в стороны, как будто мы идём вперёд
-  $("moon").animate({transform:["translate(0px,0px) rotate(-20deg)","translate(30px,-20px) rotate(-20deg)"]}, opt);
   $("forest").querySelectorAll("h2,#days").forEach(el => el.animate([{opacity:0},{opacity:0, offset:.7},{opacity:1}], opt.duration));
   await move.finished;
   root.style.overflow = "";
