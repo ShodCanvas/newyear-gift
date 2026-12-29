@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(ellipse at 20% 15%,#2b5d7a88,transparent 55%),radial-gradient(ellipse at 85% 45%,#6a3d8a66,transparent 55%),linear-gradient(#070d24,#152552 60%,#35497f) fixed;color:#f6efe2;font:500 20px/1.5 'Cormorant Garamond',serif;text-align:center}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 20% 15%,#2b5d7a88,transparent 55%),radial-gradient(ellipse at 85% 45%,#6a3d8a66,transparent 55%),linear-gradient(#070d24,#152552 60%,#35497f);color:#f6efe2;font:500 20px/1.5 'Cormorant Garamond',serif;text-align:center}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
-section{display:none;min-height:100vh;padding:32px 20px 90px;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative;z-index:1}
+section{display:none;min-height:100vh;min-height:100dvh;padding:32px 20px 90px;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative;z-index:1}
 section.on{display:flex}
 h1,h2{font:400 42px/1.2 'Marck Script',cursive;color:#ffe9bd;text-shadow:0 0 18px #ffc86a88}
 input,button{font:600 19px 'Cormorant Garamond',serif;border:0;border-radius:40px;padding:12px 28px}
@@ -48,25 +48,25 @@ body:has(#zoom) #next{visibility:hidden;animation:none}
 canvas{width:100%;height:100%}
 #last{font-family:'Great Vibes',cursive;font-weight:400;font-size:52px}
 #stage{position:fixed;z-index:0;left:0;right:0;bottom:45px;display:flex;justify-content:center;pointer-events:none}
-#stage #tree{width:min(70vw,34vh);filter:brightness(.7) drop-shadow(0 12px 22px #0008)}
-#lock{justify-content:flex-start;padding-top:9vh;gap:14px}
-#lock{padding:6vh 16px 16px}
+#stage #tree{width:min(70vw,34vh);width:min(70vw,34dvh);filter:brightness(.7) drop-shadow(0 12px 22px #0008)}
+#lock{justify-content:flex-start;padding-top:9vh;padding-top:9dvh;gap:14px}
+#lock{padding:6vh 16px 16px;padding:6dvh 16px 16px}
 #dots{display:flex;gap:16px}
 #dots i{width:14px;height:14px;border-radius:50%;border:1px solid #ffe9bd}
 #dots i.full{background:#ffe9bd;box-shadow:0 0 10px #ffc86a}
-#pad{display:grid;grid-template-columns:repeat(3,auto);gap:min(14px,1.6vh) 22px}
-#pad button{width:min(70px,9vh);aspect-ratio:1;padding:0;border-radius:50%;font:600 26px/1 system-ui,sans-serif;color:#f6efe2;background:#0d1028b3;border:1px solid #ffffff22;box-shadow:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#pad{display:grid;grid-template-columns:repeat(3,auto);gap:min(14px,1.6vh) 22px;gap:min(14px,1.6dvh) 22px}
+#pad button{width:min(70px,9vh);width:min(70px,9dvh);aspect-ratio:1;padding:0;border-radius:50%;font:600 26px/1 system-ui,sans-serif;color:#f6efe2;background:#0d1028b3;border:1px solid #ffffff22;box-shadow:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #pad button:active{background:#ffe9bd55}
 #stage{bottom:12px}
-#stage #tree{width:min(64vw,31vh);filter:blur(3px) brightness(.65) drop-shadow(0 12px 22px #0008)}
-#forest{justify-content:flex-start;gap:12px;padding:4vh 16px 12px;height:100vh;height:100dvh;min-height:0;overflow:hidden}
+#stage #tree{width:min(64vw,31vh);width:min(64vw,31dvh);filter:blur(3px) brightness(.65) drop-shadow(0 12px 22px #0008)}
+#forest{justify-content:flex-start;gap:12px;padding:4vh 16px 12px;padding:4dvh 16px 12px;height:100vh;height:100dvh;min-height:0;overflow:hidden}
 #forest #tree{margin-top:auto;flex:none;width:min(620px,94vw,calc((100vh - 320px) * .75));width:min(620px,94vw,calc((100dvh - 320px) * .75))}
 #tree{container-type:inline-size}
 .toy{width:40px;height:40px;margin:-20px;width:11cqw;height:11cqw;margin:-5.5cqw}
 #star{font-size:54px;font-size:15cqw}
-#hills{height:max(170px,23vh)}
-#forest{padding-bottom:max(12px,2vh)}
-#stage{bottom:max(12px,2vh)}
+#hills{height:max(170px,23vh);height:max(170px,23dvh)}
+#forest{padding-bottom:max(12px,2vh);padding-bottom:max(12px,2dvh)}
+#stage{bottom:max(12px,2vh);bottom:max(12px,2dvh)}
 body:has(#final.on){overflow:hidden}
 #zoom{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#050a1cd9}
 #ball{width:min(340px,86vw);aspect-ratio:1;border-radius:50%;display:flex;padding:40px;overflow:auto;box-shadow:0 0 60px #ffe9bd88,inset -24px -24px 60px #0008}
