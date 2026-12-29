@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Для тебя</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 20% 15%,#2b5d7a88,transparent 55%),radial-gradient(ellipse at 85% 45%,#6a3d8a66,transparent 55%),linear-gradient(#070d24,#152552 60%,#35497f) fixed;color:#f6efe2;font:500 20px/1.5 'Cormorant Garamond',serif;text-align:center}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+section{display:none;min-height:100vh;padding:32px 20px 90px;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+section.on{display:flex}
+h1,h2{font:400 42px/1.2 'Marck Script',cursive;color:#ffe9bd;text-shadow:0 0 18px #ffc86a88}
+input,button{font:600 19px 'Cormorant Garamond',serif;border:0;border-radius:40px;padding:12px 28px}
+input{width:240px;text-align:center;letter-spacing:4px;background:#ffffff18;color:#fff;border:1px solid #ffe9bd88;backdrop-filter:blur(8px)}
+button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;box-shadow:0 6px 24px #d9a44166}
+[hidden]{display:none!important}
+.shake{animation:s .4s}
+@keyframes s{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#tree{position:relative;width:min(360px,94vw);aspect-ratio:3/4;filter:drop-shadow(0 12px 22px #0008)}
+#tree svg{width:100%;height:100%;overflow:visible}
+.light{animation:t 1.8s infinite alternate}
+@keyframes t{to{opacity:.25}}
+.toy{position:absolute;width:40px;height:40px;margin:-20px;padding:0;border-radius:50%;background-image:radial-gradient(circle at 32% 28%,#fff 0 6%,#fff6 14%,transparent 34%,#0007 100%)!important;box-shadow:0 0 16px #ffe9bd99}
+.toy::before{content:"";position:absolute;left:14px;top:-7px;width:12px;height:9px;border-radius:3px;background:linear-gradient(90deg,#a97b22,#ffe6a6,#a97b22)}
+.toy.done{filter:brightness(.7);box-shadow:none}
+#star{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:54px;line-height:1.2;color:#8a7a5a;transition:.8s}
+#star.lit{color:#ffe27a;text-shadow:0 0 14px #ffd54a,0 0 44px #ffb300}
+.card{max-width:480px;width:100%;padding:24px;border-radius:18px;background:#ffffff14;border:1px solid #ffe9bd55;backdrop-filter:blur(10px);white-space:pre-wrap}
+#memory{min-height:90px;font-size:22px}
+#letter{text-align:left;color:#3a2a18;border:0;border-radius:4px;font-size:22px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#b8945f44 31px 32px) 0 24px,#fbf3e0;box-shadow:0 18px 50px #000a}
+#env{background:none;box-shadow:none;padding:0;width:min(260px,70vw);animation:f 3s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-10px)}}
+#mute{position:fixed;right:12px;bottom:12px;z-index:9;padding:8px 14px;display:none}
+#last{position:relative;z-index:6;max-width:220px;text-shadow:0 0 16px #ff5c8a,0 2px 8px #000}
+#moon{position:fixed;z-index:-1;top:28px;right:28px;width:70px;height:70px;border-radius:50%;box-shadow:inset -18px 8px 0 #fff3cf;transform:rotate(-20deg);filter:drop-shadow(0 0 18px #fff3cf)}
+.st{position:fixed;z-index:-1;width:2px;height:2px;background:#fff;border-radius:50%}
+#hills{position:fixed;z-index:-1;left:0;bottom:0;width:100%;height:170px}
+#memory{display:none}
+#next{position:relative;z-index:1;font:400 26px 'Marck Script',cursive;padding:10px 46px;color:#ffe9bd;background:linear-gradient(#b8233f,#7d1027);border:2px solid #ffd98a;animation:come .8s ease-out,glow 1.6s .8s ease-in-out infinite alternate}
+@keyframes come{from{opacity:0;transform:translateY(20px) scale(.8)}}
+@keyframes glow{from{box-shadow:0 0 8px #ffd98a66}to{box-shadow:0 0 28px #ffd98acc}}
+body:has(#zoom) #next{visibility:hidden;animation:none}
+canvas{width:100%;height:100%}
+#last{font-family:'Great Vibes',cursive;font-weight:400;font-size:52px}
+#stage{position:fixed;z-index:-1;left:0;right:0;bottom:45px;display:flex;justify-content:center;pointer-events:none}
+#stage #tree{width:min(70vw,34vh);filter:brightness(.7) drop-shadow(0 12px 22px #0008)}
+#lock{justify-content:flex-start;padding-top:9vh;gap:14px}
+#lock{padding:6vh 16px 16px}
+#dots{display:flex;gap:16px}
+#dots i{width:14px;height:14px;border-radius:50%;border:1px solid #ffe9bd}
+#dots i.full{background:#ffe9bd;box-shadow:0 0 10px #ffc86a}
+#pad{display:grid;grid-template-columns:repeat(3,auto);gap:min(14px,1.6vh) 22px}
+#pad button{width:min(70px,9vh);aspect-ratio:1;padding:0;border-radius:50%;font:600 26px/1 system-ui,sans-serif;color:#f6efe2;background:#0d1028b3;border:1px solid #ffffff22;box-shadow:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#pad button:active{background:#ffe9bd55}
+#hills,#moon{transition:filter 2s}
+body.locked #hills{filter:blur(3px)}
+body.locked #moon{filter:blur(2px) drop-shadow(0 0 18px #fff3cf)}
+#stage{bottom:12px}
+#stage #tree{width:min(64vw,31vh);filter:blur(3px) brightness(.65) drop-shadow(0 12px 22px #0008)}
+#forest{justify-content:flex-start;gap:12px;padding:5vh 16px 12px;min-height:100vh;min-height:100dvh}
+#forest #tree{margin-top:auto;flex:none;width:min(620px,94vw,calc((100vh - 260px) * .75));width:min(620px,94vw,calc((100dvh - 260px) * .75))}
+#tree{container-type:inline-size}
+.toy{width:40px;height:40px;margin:-20px;width:11cqw;height:11cqw;margin:-5.5cqw}
+#star{font-size:54px;font-size:15cqw}
+#hills{height:max(170px,23vh)}
+#forest{padding-bottom:max(12px,2vh)}
+#stage{bottom:max(12px,2vh)}
+</style>
+</head>
+<body class="locked">
+<canvas id="sky"></canvas>
+
+<section id="lock" class="on">
+  <h1>Тут кое-что для тебя</h1>
+  <p id="hint">Пароль: какой год мы встречаем?</p>
+  <div id="dots"><i></i><i></i><i></i><i></i></div>
+  <div id="pad">
+    <button>1</button><button>2</button><button>3</button>
+    <button>4</button><button>5</button><button>6</button>
+    <button>7</button><button>8</button><button>9</button>
+    <span></span><button>0</button><button aria-label="Стереть">⌫</button>
+  </div>
+</section>
+
+<section id="forest">
+  <h2>Нажми на все игрушки</h2>
+  <p id="days"></p>
+  <button id="next" hidden>Дальше</button>
+  <div id="tree">
+    <svg id="fir" viewBox="0 0 300 400"></svg>
+    <div id="star">★</div>
+  </div>
+  <div class="card" id="memory">Здесь появятся наши воспоминания</div>
+</section>
+
+<section id="mail">
+  <h2>У вас новое письмо</h2>
+  <button id="env" aria-label="Открыть письмо"><svg viewBox="0 0 200 140"><rect width="200" height="140" rx="8" fill="#f3e3c3"/><path d="M0 140 100 62 200 140" fill="#ead3a6"/><path d="M0 4 100 88 200 4Q196 0 190 0H10Q4 0 0 4" fill="#fbf0d8" stroke="#c9a66b"/><circle cx="100" cy="82" r="20" fill="#a61e35"/><path d="M100 93C80 80 90 67 100 76C110 67 120 80 100 93" fill="#f6c9b0"/></svg></button>
+  <div class="card" id="letter" hidden></div>
+  <button id="boom" hidden>Ещё один сюрприз</button>
+</section>
+
+<section id="final"><h1 id="last"></h1></section>
+<button id="mute">🔊</button>
+
+<script>
+// ====== МЕНЯЙТЕ ТОЛЬКО ЭТОТ БЛОК ======
+const PASSWORD = "2027";
+const START = "2026-10-16"; // с какого дня вы вместе (год-месяц-день)
+const MEMORIES = [
+  "21 апреля 2026 —\nдень, с которого всё началось",
+  "22 апреля —\nя впервые увидел тебя",
+  "16 октября 2026 —\nдень, когда мы решили быть вместе",
+  "«Я тебя люблю» —\nслова, которые я запомню навсегда",
+  "19 декабря —\nя впервые услышал твой голос",
+  "Я всегда буду помнить стикеры, которые ты мне отправляешь)"
+];
+const LETTER = "Ну что же, вот и закончился 2026 год.\n\nМы с тобой пережили много всего: знакомство, радость и грусть, решили начать встречаться и вот мы вместе. С тобой я понял, что даже обычный день может быть особенным.\n\nЯ помню, как впервые увидел тебя, как мы общались. И я очень сильно хочу, чтобы в новом году мы смогли гулять намного чаще и проводить друг с другом время. Хочу сказать тебе большое спасибо, что всегда находишься рядом.\n\nС Новым годом, Кир. Я тебя люблю ❤️";
+const FINAL = "Я тебя люблю";
+// =======================================
+
+const $ = id => document.getElementById(id);
+const show = id => { document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id)); scrollTo(0,0); };
+
+// Музыка: только music.mp3 рядом с файлом
+let muted = false;
+const song = new Audio("music.mp3");
+song.loop = true; song.volume = .4; song.preload = "auto";
+song.onerror = () => console.log("music.mp3 не загрузился", song.error);
+const icon = () => $("mute").textContent = song.paused || muted ? "🔇" : "🔊";
+song.onplay = song.onpause = icon;
+function music(){
+  $("mute").style.display = "block";
+  song.play().catch(e => { console.log(e.name, e.message); icon(); });
+}
+$("mute").onclick = () => {
+  if (song.paused) { muted = false; song.play().catch(console.log); }
+  else muted = !muted;
+  song.muted = muted; icon();
+};
+
+let code = "";
+function press(key){
+  if (!$("lock").classList.contains("on") || code.length >= PASSWORD.length) return;
+  code = key === "⌫" ? code.slice(0, -1) : code + key;
+  [...$("dots").children].forEach((d, i) => d.classList.toggle("full", i < code.length));
+  if (code.length < PASSWORD.length) return;
+  if (code === PASSWORD) { music(); approach(); return; }
+  $("hint").textContent = "Почти! Подумай, какой год наступает";
+  $("dots").classList.remove("shake"); void $("dots").offsetWidth; $("dots").classList.add("shake");
+  setTimeout(() => { code = ""; [...$("dots").children].forEach(d => d.classList.remove("full")); }, 450);
+}
+$("pad").onclick = e => { const b = e.target.closest("button"); if (b) press(b.textContent); };
+addEventListener("keydown", e => {
+  if (/^\d$/.test(e.key)) press(e.key);
+  if (e.key === "Backspace") press("⌫");
+});
+
+const days = Math.floor((Date.now() - new Date(START + "T00:00:00")) / 864e5);
+$("days").textContent = "Дней вместе: " + days;
+
+const spots = [[50,26],[39,40],[62,50],[36,61],[63,70],[43,81]];
+const colors = ["#e5484d","#ffcf5c","#4cc3ff","#c77dff","#ff8fab","#ff9f43"];
+let opened = 0;
+MEMORIES.slice(0, spots.length).forEach((text, i) => {
+  const b = document.createElement("button");
+  b.className = "toy"; b.ariaLabel = "Игрушка " + (i+1);
+  b.style.cssText = `left:${spots[i][0]}%;top:${spots[i][1]}%;background:${colors[i % colors.length]}`;
+  b.onclick = () => {
+    $("memory").textContent = text;
+    if (b.classList.contains("done")) return;
+    b.classList.add("done");
+    if (++opened === Math.min(MEMORIES.length, spots.length)) { $("star").classList.add("lit"); $("next").hidden = false; }
+  };
+  $("tree").append(b);
+});
+$("next").onclick = () => show("mail");
+
+// ====== Конверт ======
+$("env").innerHTML = `<svg viewBox="0 0 200 140" style="overflow:visible">
+  <rect width="200" height="140" rx="8" fill="#d9bd8a"/>
+  <g id="paper"><rect x="14" y="10" width="172" height="122" rx="4" fill="#fffaf0"/><path d="M34 34h132M34 52h132M34 70h100" stroke="#c9a66b" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="M0 4 100 88 200 4V132q0 8-8 8H8q-8 0-8-8Z" fill="#f3e3c3" stroke="#c9a66b"/>
+  <path id="flap" d="M0 4 100 88 200 4Z" fill="#fbf0d8" stroke="#c9a66b" style="transform-origin:100px 4px"/>
+  <g id="seal"><circle cx="100" cy="82" r="20" fill="#a61e35"/><path d="M100 93C80 80 90 67 100 76C110 67 120 80 100 93" fill="#f6c9b0"/></g>
+</svg>`;
+$("env").onclick = async () => {
+  const env = $("env"), letter = $("letter"), flap = $("flap");
+  env.onclick = null;
+  env.style.animation = "none";
+  const play = (el, frames, ms) => el.animate(frames, {duration:ms, easing:"cubic-bezier(.6,0,.3,1)", fill:"forwards"}).finished;
+  await play($("seal"), {opacity:[1,0]}, 400);
+  await play(flap, {transform:["scaleY(1)","scaleY(0)"]}, 350);
+  $("paper").before(flap); // открытый клапан уходит за письмо
+  await play(flap, {transform:["scaleY(0)","scaleY(-1)"]}, 350);
+  play(env, {transform:["translateY(0)","translateY(90px)"]}, 900);
+  await play($("paper"), {transform:["translateY(0)","translateY(-105px)"]}, 900);
+  await play(env, {opacity:[1,0], transform:["translateY(90px) scale(1)","translateY(60px) scale(1.25)"]}, 500);
+  env.hidden = true;
+  letter.hidden = false;
+  letter.textContent = LETTER;           // меряем высоту всего листа
+  letter.style.minHeight = letter.offsetHeight + "px";
+  letter.textContent = "";
+  await play(letter, [
+    {opacity:0, transform:"scale(.6)", clipPath:"inset(0 0 70% 0)"},
+    {opacity:1, transform:"scale(1)", clipPath:"inset(0 0 0% 0)"}], 900);
+  let i = 0;
+  const type = () => {
+    letter.textContent = LETTER.slice(0, ++i);
+    if (i < LETTER.length) setTimeout(type, 45); else $("boom").hidden = false;
+  };
+  type();
+};
+
+// Снег и салют
+const cv = $("sky"), c = cv.getContext("2d");
+const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+fit(); onresize = fit;
+const snow = Array.from({length:70}, () => ({x:Math.random(), y:Math.random(), r:Math.random()*2+1}));
+let sparks = [], rockets = [];
+const rnd = (a, b) => a + Math.random()*(b - a);
+// обычный взрыв: искры разлетаются и падают
+function burst(x, y, color){
+  const power = Math.min(cv.width, cv.height)/90;
+  for (let i = 0; i < 90; i++) {
+    const a = rnd(0, 6.28), v = i < 60 ? rnd(.85, 1)*power : rnd(.1, .6)*power;
+    sparks.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:rnd(60, 100), color:i % 7 ? color : "#fff", r:rnd(1.2, 2.6)});
+  }
+}
+// сердце из трёх контуров
+function heart(x, y){
+  const size = Math.min(cv.width, cv.height)/38;
+  [[1,"#ff3d71",130], [.88,"#ff7aa2",90], [1.1,"#ffd27a",60]].forEach(([k, color, n]) => {
+    for (let i = 0; i < n; i++) {
+      const t = i/n*6.283;
+      const tx = x + 16*Math.sin(t)**3*size*k;
+      const ty = y - (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t))*size*k;
+      sparks.push({x, y, tx, ty, vx:0, vy:0, life:rnd(170, 210), color, r:rnd(1.6, 3)});
+    }
+  });
+}
+function launch(x, y, boom, color){
+  rockets.push({x, y:cv.height, ty:y, color, boom});
+}
+function dot(x, y, r, color, alpha){
+  c.fillStyle = color;
+  c.globalAlpha = alpha*.18; c.beginPath(); c.arc(x, y, r*3.5, 0, 7); c.fill();
+  c.globalAlpha = alpha; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+}
+function draw(){
+  // не стираем всё сразу, чтобы оставались хвосты
+  c.globalCompositeOperation = "destination-out";
+  if (cv.width !== cv.clientWidth || cv.height !== cv.clientHeight) { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }
+  c.globalAlpha = 1; c.fillStyle = sparks.length || rockets.length ? "rgba(0,0,0,.28)" : "#000";
+  c.fillRect(0, 0, cv.width, cv.height);
+  c.globalCompositeOperation = "lighter";
+  for (const f of snow) {
+    f.y = (f.y + f.r*.0006) % 1;
+    dot(f.x*cv.width, f.y*cv.height, f.r*.7, "#fff", .6);
+  }
+  for (const k of rockets) {
+    k.y -= Math.max(4, (k.y - k.ty)*.05);
+    dot(k.x + rnd(-1, 1), k.y, 2.5, "#ffe6a6", 1);
+    if (k.y - k.ty < 6) { k.done = true; k.boom(k.x, k.y, k.color); }
+  }
+  rockets = rockets.filter(k => !k.done);
+  for (const q of sparks) {
+    q.life--;
+    if (q.tx !== undefined && q.life > 60) {       // собираются в сердце
+      q.x += (q.tx - q.x)*.08; q.y += (q.ty - q.y)*.08;
+    } else {                                       // разлетаются и падают
+      q.vx *= .96; q.vy = q.vy*.96 + .05;
+      q.x += q.vx + (q.tx !== undefined ? rnd(-.4, .4) : 0); q.y += q.vy;
+    }
+    const alpha = Math.max(0, Math.min(1, q.life/50));
+    dot(q.x, q.y, q.r, q.color, alpha*(Math.random() < .08 ? .3 : 1));
+  }
+  sparks = sparks.filter(q => q.life > 0);
+  c.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+draw();
+
+$("boom").onclick = () => {
+  show("final");
+  const last = $("last");
+  const big = () => launch(cv.width/2, cv.height/2, heart, "#ff3d71");
+  const small = () => launch(rnd(.1, .9)*cv.width, rnd(.08, .35)*cv.height, burst, colors[Math.random()*colors.length|0]);
+  big();
+  for (let i = 0; i < 4; i++) setTimeout(small, i*250);
+  const say = text => {
+    last.textContent = text;
+    last.animate([{opacity:0, transform:"scale(.3)"}, {opacity:1, transform:"scale(1)"}], {duration:900, easing:"ease-out"});
+  };
+  setTimeout(() => say("С Новым годом!"), 900);
+  setTimeout(() => last.animate({opacity:[1,0], transform:["scale(1)","scale(1.5)"]}, {duration:700, fill:"forwards"}), 4300);
+  setTimeout(() => {
+    last.getAnimations().forEach(x => x.cancel());
+    say(FINAL);
+    last.animate({scale:["1","1.08","1"]}, {duration:1200, delay:900, iterations:Infinity});
+  }, 5000);
+  setInterval(() => { if (!document.hidden) big(); }, 4200);
+  setInterval(() => { if (!document.hidden) small(); }, 650);
+};
+
+// ====== Оформление: ёлка и зимний пейзаж ======
+(() => {
+  let h = '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f9b6c"/><stop offset="1" stop-color="#0b3d30"/></linearGradient></defs><path d="M134 345h32v42h-32z" fill="#5a3620"/>';
+  // ярусы снизу вверх: верх, низ, половина ширины
+  for (const [top, y, w] of [[215,360,142],[160,305,122],[110,245,102],[70,185,80],[34,125,56]]) {
+    let d = `M150 ${top}Q${150+w*.35} ${y-45} ${150+w} ${y}`;
+    for (let i = 1; i <= 8; i++) d += `Q${150+w-(i-.5)*w/4} ${y+20} ${150+w-i*w/4} ${y}`;
+    d += `Q${150-w*.35} ${y-45} 150 ${top}Z`;
+    h += `<path d="${d}" fill="url(#g)" stroke="#5fc79355"/>`;
+    h += `<path d="M${150-w*.6} ${y-28}Q150 ${y+14} ${150+w*.6} ${y-36}" fill="none" stroke="#e8c36a" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/>`;
+    for (let i = 0; i < 6; i++) {
+      const u = (i+.5)/6;
+      h += `<circle class="light" style="animation-delay:${Math.random()*2}s" cx="${150-w*.75+u*w*1.5}" cy="${y-8+Math.sin(u*3.14)*8}" r="3" fill="${['#ffe27a','#ff8fab','#8fd8ff'][i%3]}"/>`;
+    }
+  }
+  for (const [x, y, w, col] of [[22,366,52,'#a61e35'],[220,370,46,'#2b5f9e'],[70,378,34,'#7a3d8f']])
+    h += `<rect x="${x}" y="${y}" width="${w}" height="${400-y}" rx="3" fill="${col}"/><path d="M${x+w/2} ${y}V400M${x} ${y+10}h${w}" stroke="#ffe6a6" stroke-width="5"/><path d="M${x+w/2} ${y}c-18-18-22 6 0 0c18-18 22 6 0 0" fill="#ffe6a6"/>`;
+  $("fir").innerHTML = h;
+
+  let pines = '';
+  for (let x = 20; x < 1000; x += 55 + Math.random()*60) {
+    const k = 30 + Math.random()*45, b = 130;
+    pines += `<path d="M${x} ${b-k}l${k*.25} ${k*.45}h${-k*.1}l${k*.25} ${k*.55}h${-k*.8}l${k*.25} ${-k*.55}h${-k*.1}z" fill="#122a4a"/>`;
+  }
+  let e = '<div id="moon"></div><svg id="hills" viewBox="0 0 1000 170" preserveAspectRatio="none">' + pines +
+    '<path d="M0 120Q220 70 480 125T1000 105V170H0Z" fill="#aebfe0"/><path d="M0 150Q300 105 620 148T1000 140V170H0Z" fill="#e9f0ff"/></svg>';
+  for (let i = 0; i < 60; i++)
+    e += `<i class="st light" style="left:${Math.random()*100}%;top:${Math.random()*65}%;animation-delay:${Math.random()*2}s"></i>`;
+  document.body.insertAdjacentHTML("beforeend", e);
+})();
+
+// ====== Приближение к шарику ======
+(() => {
+  document.head.insertAdjacentHTML("beforeend", `<style>
+  #zoom{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#050a1cd9;transition:opacity .45s}
+  #ball{width:min(340px,86vw);aspect-ratio:1;border-radius:50%;display:flex;padding:40px;overflow:auto;box-shadow:0 0 60px #ffe9bd88,inset -24px -24px 60px #0008}
+  #ball p{white-space:pre-line;margin:auto;font-size:25px;color:#fff;text-shadow:0 2px 8px #000,0 0 4px #000}
+  </style>`);
+  document.querySelectorAll(".toy").forEach(toy => toy.addEventListener("click", () => {
+    if ($("zoom")) return;
+    const r = toy.getBoundingClientRect(), tree = $("tree"), t = tree.getBoundingClientRect();
+    document.body.insertAdjacentHTML("beforeend", '<div id="zoom"><div id="ball" role="dialog" tabindex="0"><p></p></div></div>');
+    const z = $("zoom"), ball = $("ball");
+    ball.querySelector("p").textContent = $("memory").textContent;
+    ball.style.background = `radial-gradient(circle at 30% 25%,#fff9,transparent 30%),${toy.style.backgroundColor}`;
+    const b = ball.getBoundingClientRect();
+    const dx = r.x + r.width/2 - (b.x + b.width/2), dy = r.y + r.height/2 - (b.y + b.height/2);
+    const s = r.width/b.width;
+    const near = {transform:`translate(${dx}px,${dy}px) scale(${s})`};
+    const move = {duration:1300, easing:"cubic-bezier(.65,0,.35,1)", fill:"forwards"};
+    // камера: ближние предметы растут сильнее дальних
+    const px = r.x + r.width/2, py = r.y + r.height/2;
+    const layers = [[$("forest"), 2.8, 1], [$("hills"), 1.5, .35], 
+      ...[...document.querySelectorAll(".st")].map(el => [el, 1.3, .2])];
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    const cams = layers.map(([el, k, depth]) => {
+      const q = el.getBoundingClientRect();
+      el.style.transformOrigin = `${px - q.x}px ${py - q.y}px`;
+      const frames = [{translate:"0px 0px", scale:"1"}, {translate:`${-dx*depth}px ${-dy*depth}px`, scale:String(k)}];
+      return {el, frames, anim:el.animate(frames, move)};
+    });
+    const text = ball.querySelector("p");
+    ball.animate([near, {transform:"none"}], move);
+    text.animate([{opacity:0}, {opacity:0, offset:.7}, {opacity:1}], move);
+    z.animate({backgroundColor:["#050a1c00","#050a1cd9"]}, move);
+    ball.focus();
+    z.onclick = () => {
+      z.onclick = null;
+      text.animate({opacity:[1,0]}, {duration:250, fill:"forwards"});
+      ball.animate([{transform:"none"}, near], move);
+      z.animate({backgroundColor:["#050a1cd9","#050a1c00"]}, move);
+      cams.forEach(({el, frames, anim}) => {
+        el.animate([frames[1], frames[0]], move).finished.then(x => x.cancel());
+        anim.cancel();
+      });
+      setTimeout(() => {
+        z.remove();
+        cams.forEach(({el}) => el.style.transformOrigin = ""); // иначе луна сдвигается
+        root.style.overflow = "";
+        for (let i = 0; i < 28; i++) {
+          const g = i/28*6.283, v = rnd(1.5, 3.5);
+          sparks.push({x:px, y:py, vx:Math.cos(g)*v, vy:Math.sin(g)*v, life:rnd(30, 55), color:i % 2 ? "#ffe27a" : toy.style.backgroundColor, r:rnd(1, 2.4)});
+        }
+        toy.animate({rotate:["0deg","18deg","-12deg","6deg","0deg"]}, {duration:900, easing:"ease-out"});
+      }, 1300);
+    };
+    ball.onkeydown = e => { if (["Enter","Escape"," "].includes(e.key)) { e.preventDefault(); ball.click(); } };
+  }));
+})();
+
+// ====== Ёлка на фоне и приближение к ней ======
+document.body.insertAdjacentHTML("beforeend", '<div id="stage"></div>');
+$("stage").append($("tree"));
+async function approach(){
+  const tree = $("tree"), lock = $("lock"), root = document.documentElement;
+  const opt = {duration:2200, easing:"cubic-bezier(.65,0,.35,1)", fill:"forwards"};
+  await lock.animate({opacity:[1,0]}, {duration:400, fill:"forwards"}).finished;
+  const from = tree.getBoundingClientRect();
+  root.style.overflow = "hidden";
+  show("forest");
+  document.body.classList.remove("locked");
+  $("memory").before(tree);
+  const to = tree.getBoundingClientRect();
+  tree.style.transformOrigin = "0 0";
+  const move = tree.animate([
+    {transform:`translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.width / to.width})`, filter:"blur(3px) brightness(.65) drop-shadow(0 12px 22px #0008)"},
+    {transform:"none", filter:"blur(0px) brightness(1) drop-shadow(0 12px 22px #0008)"}], {duration:opt.duration, easing:opt.easing});
+  // мир расходится в стороны, как будто мы идём вперёд
+  $("moon").animate({transform:["translate(0px,0px) rotate(-20deg)","translate(30px,-20px) rotate(-20deg)"]}, opt);
+  document.querySelectorAll(".st").forEach(el => {
+    const q = el.getBoundingClientRect();
+    el.animate({transform:["translate(0px,0px)", `translate(${(q.x - innerWidth/2)*.4}px,${(q.y - innerHeight/2)*.4}px)`]}, opt);
+  });
+  $("forest").querySelectorAll("h2,#days").forEach(el => el.animate([{opacity:0},{opacity:0, offset:.7},{opacity:1}], opt.duration));
+  await move.finished;
+  root.style.overflow = "";
+}
+</script>
+</body>
+</html>
