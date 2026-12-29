@@ -61,8 +61,8 @@ body.locked #hills{filter:blur(3px)}
 body.locked #moon{filter:blur(2px) drop-shadow(0 0 18px #fff3cf)}
 #stage{bottom:12px}
 #stage #tree{width:min(64vw,31vh);filter:blur(3px) brightness(.65) drop-shadow(0 12px 22px #0008)}
-#forest{justify-content:flex-start;gap:12px;padding:5vh 16px 12px;min-height:100vh;min-height:100dvh}
-#forest #tree{margin-top:auto;flex:none;width:min(620px,94vw,calc((100vh - 260px) * .75));width:min(620px,94vw,calc((100dvh - 260px) * .75))}
+#forest{justify-content:flex-start;gap:12px;padding:4vh 16px 12px;height:100vh;height:100dvh;min-height:0;overflow:hidden}
+#forest #tree{margin-top:auto;flex:none;width:min(620px,94vw,calc((100vh - 320px) * .75));width:min(620px,94vw,calc((100dvh - 320px) * .75))}
 #tree{container-type:inline-size}
 .toy{width:40px;height:40px;margin:-20px;width:11cqw;height:11cqw;margin:-5.5cqw}
 #star{font-size:54px;font-size:15cqw}
@@ -78,46 +78,46 @@ body.locked #moon{filter:blur(2px) drop-shadow(0 0 18px #fff3cf)}
 <canvas id="sky"></canvas>
 <div id="moon"></div>
 <svg id="hills" viewBox="0 0 1000 170" preserveAspectRatio="none"><path d="M20 64.03l16.49 29.69h-6.6l16.49 36.29h-52.78l16.49 -36.29h-6.6z" fill="#122a4a"/><path d="M91.2 57.3l18.17 32.71h-7.27l18.17 39.98h-58.16l18.17 -39.98h-7.27z" fill="#122a4a"/><path d="M197.86 99.5l7.63 13.73h-3.05l7.63 16.78h-24.4l7.63 -16.78h-3.05z" fill="#122a4a"/><path d="M310.19 67.6l15.6 28.08h-6.24l15.6 34.32h-49.92l15.6 -34.32h-6.24z" fill="#122a4a"/><path d="M368.78 86.25l10.94 19.69h-4.38l10.94 24.06h-35l10.94 -24.06h-4.38z" fill="#122a4a"/><path d="M475.19 94.1l8.98 16.16h-3.59l8.98 19.75h-28.72l8.98 -19.75h-3.59z" fill="#122a4a"/><path d="M531.12 83.69l11.58 20.84h-4.63l11.58 25.47h-37.05l11.58 -25.47h-4.63z" fill="#122a4a"/><path d="M641.06 73.65l14.09 25.36h-5.63l14.09 30.99h-45.08l14.09 -30.99h-5.63z" fill="#122a4a"/><path d="M751.61 85.7l11.08 19.94h-4.43l11.08 24.37h-35.44l11.08 -24.37h-4.43z" fill="#122a4a"/><path d="M813.77 93.54l9.12 16.41h-3.65l9.12 20.05h-29.17l9.12 -20.05h-3.65z" fill="#122a4a"/><path d="M918.19 64.53l16.37 29.46h-6.55l16.37 36.01h-52.38l16.37 -36.01h-6.55z" fill="#122a4a"/><path d="M0 120Q220 70 480 125T1000 105V170H0Z" fill="#aebfe0"/><path d="M0 150Q300 105 620 148T1000 140V170H0Z" fill="#e9f0ff"/></svg>
-<i class="st light" style="left:15.2%;top:34.82%;animation-delay:0.83s"></i>
-<i class="st light" style="left:18.6%;top:13.76%;animation-delay:0.72s"></i>
-<i class="st light" style="left:95.29%;top:36.58%;animation-delay:0.58s"></i>
-<i class="st light" style="left:19.64%;top:3.91%;animation-delay:1.69s"></i>
-<i class="st light" style="left:27.81%;top:12.42%;animation-delay:1.42s"></i>
-<i class="st light" style="left:96.42%;top:62.77%;animation-delay:0.61s"></i>
-<i class="st light" style="left:1.71%;top:60.81%;animation-delay:1.67s"></i>
-<i class="st light" style="left:22.31%;top:15.1%;animation-delay:0.06s"></i>
-<i class="st light" style="left:10.8%;top:43.27%;animation-delay:1.53s"></i>
-<i class="st light" style="left:14.91%;top:58.4%;animation-delay:0.04s"></i>
-<i class="st light" style="left:63.03%;top:36.98%;animation-delay:0.55s"></i>
-<i class="st light" style="left:57.18%;top:17.69%;animation-delay:1.28s"></i>
-<i class="st light" style="left:26.91%;top:32.5%;animation-delay:1.54s"></i>
-<i class="st light" style="left:75.28%;top:54.03%;animation-delay:1.5s"></i>
-<i class="st light" style="left:46.12%;top:0.11%;animation-delay:0.04s"></i>
-<i class="st light" style="left:33.13%;top:35.78%;animation-delay:0.92s"></i>
-<i class="st light" style="left:20.92%;top:49.71%;animation-delay:0.11s"></i>
-<i class="st light" style="left:26.72%;top:39.43%;animation-delay:0.05s"></i>
-<i class="st light" style="left:82.63%;top:28.18%;animation-delay:1.65s"></i>
-<i class="st light" style="left:74.21%;top:45.35%;animation-delay:1.86s"></i>
-<i class="st light" style="left:95.09%;top:56.06%;animation-delay:0.41s"></i>
-<i class="st light" style="left:88.02%;top:1.34%;animation-delay:1.41s"></i>
-<i class="st light" style="left:85.43%;top:30.42%;animation-delay:0.33s"></i>
-<i class="st light" style="left:31.82%;top:0.21%;animation-delay:0.78s"></i>
-<i class="st light" style="left:12.89%;top:50.53%;animation-delay:0.54s"></i>
-<i class="st light" style="left:14.99%;top:3.13%;animation-delay:1.03s"></i>
-<i class="st light" style="left:11.21%;top:47.24%;animation-delay:1.14s"></i>
-<i class="st light" style="left:79.78%;top:24.97%;animation-delay:1.84s"></i>
-<i class="st light" style="left:67.39%;top:29.39%;animation-delay:1.18s"></i>
-<i class="st light" style="left:98.71%;top:48.17%;animation-delay:1.7s"></i>
-<i class="st light" style="left:5.57%;top:35.87%;animation-delay:0.12s"></i>
-<i class="st light" style="left:28.98%;top:58.9%;animation-delay:0.87s"></i>
-<i class="st light" style="left:70.51%;top:3.35%;animation-delay:0.68s"></i>
-<i class="st light" style="left:26.1%;top:60.69%;animation-delay:0.36s"></i>
-<i class="st light" style="left:5.88%;top:5.12%;animation-delay:1.53s"></i>
-<i class="st light" style="left:43.37%;top:22.4%;animation-delay:1.43s"></i>
-<i class="st light" style="left:15.29%;top:13.91%;animation-delay:1.69s"></i>
-<i class="st light" style="left:90.56%;top:13.93%;animation-delay:1.48s"></i>
-<i class="st light" style="left:40.01%;top:60.04%;animation-delay:1.4s"></i>
-<i class="st light" style="left:43.54%;top:44.55%;animation-delay:0.98s"></i>
+<i class="st" style="left:15.2%;top:34.82%;animation-delay:0.83s"></i>
+<i class="st" style="left:18.6%;top:13.76%;animation-delay:0.72s"></i>
+<i class="st" style="left:95.29%;top:36.58%;animation-delay:0.58s"></i>
+<i class="st" style="left:19.64%;top:3.91%;animation-delay:1.69s"></i>
+<i class="st" style="left:27.81%;top:12.42%;animation-delay:1.42s"></i>
+<i class="st" style="left:96.42%;top:62.77%;animation-delay:0.61s"></i>
+<i class="st" style="left:1.71%;top:60.81%;animation-delay:1.67s"></i>
+<i class="st" style="left:22.31%;top:15.1%;animation-delay:0.06s"></i>
+<i class="st" style="left:10.8%;top:43.27%;animation-delay:1.53s"></i>
+<i class="st" style="left:14.91%;top:58.4%;animation-delay:0.04s"></i>
+<i class="st" style="left:63.03%;top:36.98%;animation-delay:0.55s"></i>
+<i class="st" style="left:57.18%;top:17.69%;animation-delay:1.28s"></i>
+<i class="st" style="left:26.91%;top:32.5%;animation-delay:1.54s"></i>
+<i class="st" style="left:75.28%;top:54.03%;animation-delay:1.5s"></i>
+<i class="st" style="left:46.12%;top:0.11%;animation-delay:0.04s"></i>
+<i class="st" style="left:33.13%;top:35.78%;animation-delay:0.92s"></i>
+<i class="st" style="left:20.92%;top:49.71%;animation-delay:0.11s"></i>
+<i class="st" style="left:26.72%;top:39.43%;animation-delay:0.05s"></i>
+<i class="st" style="left:82.63%;top:28.18%;animation-delay:1.65s"></i>
+<i class="st" style="left:74.21%;top:45.35%;animation-delay:1.86s"></i>
+<i class="st" style="left:95.09%;top:56.06%;animation-delay:0.41s"></i>
+<i class="st" style="left:88.02%;top:1.34%;animation-delay:1.41s"></i>
+<i class="st" style="left:85.43%;top:30.42%;animation-delay:0.33s"></i>
+<i class="st" style="left:31.82%;top:0.21%;animation-delay:0.78s"></i>
+<i class="st" style="left:12.89%;top:50.53%;animation-delay:0.54s"></i>
+<i class="st" style="left:14.99%;top:3.13%;animation-delay:1.03s"></i>
+<i class="st" style="left:11.21%;top:47.24%;animation-delay:1.14s"></i>
+<i class="st" style="left:79.78%;top:24.97%;animation-delay:1.84s"></i>
+<i class="st" style="left:67.39%;top:29.39%;animation-delay:1.18s"></i>
+<i class="st" style="left:98.71%;top:48.17%;animation-delay:1.7s"></i>
+<i class="st" style="left:5.57%;top:35.87%;animation-delay:0.12s"></i>
+<i class="st" style="left:28.98%;top:58.9%;animation-delay:0.87s"></i>
+<i class="st" style="left:70.51%;top:3.35%;animation-delay:0.68s"></i>
+<i class="st" style="left:26.1%;top:60.69%;animation-delay:0.36s"></i>
+<i class="st" style="left:5.88%;top:5.12%;animation-delay:1.53s"></i>
+<i class="st" style="left:43.37%;top:22.4%;animation-delay:1.43s"></i>
+<i class="st" style="left:15.29%;top:13.91%;animation-delay:1.69s"></i>
+<i class="st" style="left:90.56%;top:13.93%;animation-delay:1.48s"></i>
+<i class="st" style="left:40.01%;top:60.04%;animation-delay:1.4s"></i>
+<i class="st" style="left:43.54%;top:44.55%;animation-delay:0.98s"></i>
 
 <div id="stage">
   <div id="tree">
@@ -254,8 +254,8 @@ $("env").onclick = async () => {
   letter.style.minHeight = letter.offsetHeight + "px";
   letter.textContent = "";
   await play(letter, [
-    {opacity:0, transform:"scale(.6)", clipPath:"inset(0 0 70% 0)"},
-    {opacity:1, transform:"scale(1)", clipPath:"inset(0 0 0% 0)"}], 900);
+    {opacity:0, transform:"scale(.6)"},
+    {opacity:1, transform:"scale(1)"}], 900);
   let i = 0;
   const type = () => {
     letter.textContent = LETTER.slice(0, ++i);
@@ -266,23 +266,25 @@ $("env").onclick = async () => {
 
 // Снег и салют
 const cv = $("sky"), c = cv.getContext("2d");
-const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+const fit = () => { cv.width = Math.max(1, Math.floor(cv.clientWidth / 2)); cv.height = Math.max(1, Math.floor(cv.clientHeight / 2)); };
 fit(); onresize = fit;
-const snow = Array.from({length:70}, () => ({x:Math.random(), y:Math.random(), r:Math.random()*2+1}));
+const snow = Array.from({length:60}, () => ({x:Math.random(), y:Math.random(), r:Math.random()*2+1}));
 let sparks = [], rockets = [];
 const rnd = (a, b) => a + Math.random()*(b - a);
 // обычный взрыв: искры разлетаются и падают
 function burst(x, y, color){
+  if (sparks.length > 350) return;
   const power = Math.min(cv.width, cv.height)/90;
-  for (let i = 0; i < 90; i++) {
-    const a = rnd(0, 6.28), v = i < 60 ? rnd(.85, 1)*power : rnd(.1, .6)*power;
+  for (let i = 0; i < 45; i++) {
+    const a = rnd(0, 6.28), v = i < 30 ? rnd(.85, 1)*power : rnd(.1, .6)*power;
     sparks.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:rnd(60, 100), color:i % 7 ? color : "#fff", r:rnd(1.2, 2.6)});
   }
 }
 // сердце из трёх контуров
 function heart(x, y){
+  if (sparks.length > 350) return;
   const size = Math.min(cv.width, cv.height)/38;
-  [[1,"#ff3d71",130], [.88,"#ff7aa2",90], [1.1,"#ffd27a",60]].forEach(([k, color, n]) => {
+  [[1,"#ff3d71",70], [.88,"#ff7aa2",45], [1.1,"#ffd27a",30]].forEach(([k, color, n]) => {
     for (let i = 0; i < n; i++) {
       const t = i/n*6.283;
       const tx = x + 16*Math.sin(t)**3*size*k;
@@ -296,13 +298,11 @@ function launch(x, y, boom, color){
 }
 function dot(x, y, r, color, alpha){
   c.fillStyle = color;
-  c.globalAlpha = alpha*.18; c.beginPath(); c.arc(x, y, r*3.5, 0, 7); c.fill();
   c.globalAlpha = alpha; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
 }
 function draw(){
   // не стираем всё сразу, чтобы оставались хвосты
   c.globalCompositeOperation = "destination-out";
-  if (cv.width !== cv.clientWidth || cv.height !== cv.clientHeight) { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }
   c.globalAlpha = 1; c.fillStyle = sparks.length || rockets.length ? "rgba(0,0,0,.28)" : "#000";
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = "lighter";
@@ -351,8 +351,8 @@ $("boom").onclick = () => {
     say(FINAL);
     last.animate({scale:["1","1.08","1"]}, {duration:1200, delay:900, iterations:Infinity});
   }, 5000);
-  setInterval(() => { if (!document.hidden) big(); }, 4200);
-  setInterval(() => { if (!document.hidden) small(); }, 650);
+  setInterval(() => { if (!document.hidden) big(); }, 6000);
+  setInterval(() => { if (!document.hidden) small(); }, 1400);
 };
 
 // ====== Просмотр воспоминания ======
@@ -398,14 +398,10 @@ async function approach(){
   const to = tree.getBoundingClientRect();
   tree.style.transformOrigin = "0 0";
   const move = tree.animate([
-    {transform:`translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.width / to.width})`, filter:"blur(3px) brightness(.65) drop-shadow(0 12px 22px #0008)"},
-    {transform:"none", filter:"blur(0px) brightness(1) drop-shadow(0 12px 22px #0008)"}], {duration:opt.duration, easing:opt.easing});
+    {transform:`translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.width / to.width})`, opacity:.35},
+    {transform:"none", opacity:1}], {duration:opt.duration, easing:opt.easing});
   // мир расходится в стороны, как будто мы идём вперёд
   $("moon").animate({transform:["translate(0px,0px) rotate(-20deg)","translate(30px,-20px) rotate(-20deg)"]}, opt);
-  document.querySelectorAll(".st").forEach(el => {
-    const q = el.getBoundingClientRect();
-    el.animate({transform:["translate(0px,0px)", `translate(${(q.x - innerWidth/2)*.4}px,${(q.y - innerHeight/2)*.4}px)`]}, opt);
-  });
   $("forest").querySelectorAll("h2,#days").forEach(el => el.animate([{opacity:0},{opacity:0, offset:.7},{opacity:1}], opt.duration));
   await move.finished;
   root.style.overflow = "";
