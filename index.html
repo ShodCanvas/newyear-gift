@@ -174,16 +174,32 @@ const show = id => { document.querySelectorAll("section").forEach(s => s.classLi
 // Музыка: только music.mp3 рядом с файлом
 let muted = false;
 const song = new Audio("music.mp3");
-song.loop = true; song.volume = .4; song.preload = "auto";
+song.loop = true; song.volume = .4; song.preload = "none";
 song.onerror = () => console.log("music.mp3 не загрузился", song.error);
 const icon = () => $("mute").textContent = song.paused || muted ? "🔇" : "🔊";
 song.onplay = song.onpause = icon;
 function music(){
   $("mute").style.display = "block";
-  song.play().catch(e => { console.log(e.name, e.message); icon(); });
+  song.load();
+  song.play().catch(e => {
+    console.log(e.name, e.message);
+    if (song.readyState < 3) {
+      song.addEventListener("canplaythrough", () => song.play().catch(console.log), {once: true});
+    }
+    icon();
+  });
 }
 $("mute").onclick = () => {
-  if (song.paused) { muted = false; song.play().catch(console.log); }
+  if (song.paused) {
+    muted = false;
+    if (song.readyState < 3) song.load();
+    song.play().catch(e => {
+      console.log(e.name, e.message);
+      if (song.readyState < 3) {
+        song.addEventListener("canplaythrough", () => song.play().catch(console.log), {once: true});
+      }
+    });
+  }
   else muted = !muted;
   song.muted = muted; icon();
 };
