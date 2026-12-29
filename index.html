@@ -74,6 +74,9 @@ canvas{width:100%;height:var(--full)}
 #stage #tree{width:min(70vw,calc(var(--h) * .34));filter:brightness(.7) drop-shadow(0 12px 22px #0008)}
 #lock{justify-content:flex-start;padding-top:calc(var(--h) * .09);gap:14px}
 #lock{padding:calc(var(--h) * .06) 16px 16px}
+#lock{padding-top:min(112px,calc(var(--h) * .14));gap:16px}
+#lock h1{padding:0 44px}
+#hint{font-size:23px;font-weight:600;color:#ffe9bd;padding:9px 16px;border:1px solid #ffd98a;border-radius:18px;background:#0d1028b3;box-shadow:0 0 18px #ffc86a66}
 #dots{display:flex;gap:16px}
 #dots i{width:14px;height:14px;border-radius:50%;border:1px solid #ffe9bd}
 #dots i.full{background:#ffe9bd;box-shadow:0 0 10px #ffc86a}
@@ -167,7 +170,7 @@ body.locked #moon{filter:blur(2px) drop-shadow(0 0 18px #fff3cf)}
 <section id="forest">
   <h2>Нажми на все игрушки</h2>
   <p id="days"></p>
-  <button id="next" hidden>Дальше</button>
+  <button id="next" hidden>Тебе письмо 💌</button>
   <div class="card" id="memory">Здесь появятся наши воспоминания</div>
 </section>
 
@@ -243,7 +246,7 @@ addEventListener("keydown", e => {
 const days = Math.floor((Date.now() - new Date(START + "T00:00:00")) / 864e5);
 $("days").textContent = "Дней вместе: " + days;
 
-const spots = [[50,26],[39,40],[62,50],[36,61],[63,70],[43,81]];
+const spots = [[50,33.5],[40.4,47],[59.6,46],[50,63.5],[35.3,77],[64.7,75.8]];
 const colors = ["#e5484d","#ffcf5c","#4cc3ff","#c77dff","#ff8fab","#ff9f43"];
 let opened = 0;
 MEMORIES.slice(0, spots.length).forEach((text, i) => {
