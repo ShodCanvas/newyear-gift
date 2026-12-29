@@ -67,7 +67,7 @@ canvas{width:100%;height:100%}
 #hills{height:max(170px,23vh);height:max(170px,23dvh)}
 #forest{padding-bottom:max(12px,2vh);padding-bottom:max(12px,2dvh)}
 #stage{bottom:max(12px,2vh);bottom:max(12px,2dvh)}
-body:has(#final.on){overflow:hidden}
+body:has(#lock.on),body:has(#forest.on),body:has(#final.on){overflow:hidden}
 #zoom{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#050a1cd9}
 #ball{width:min(340px,86vw);aspect-ratio:1;border-radius:50%;display:flex;padding:40px;overflow:auto;box-shadow:0 0 60px #ffe9bd88,inset -24px -24px 60px #0008}
 #ball p{white-space:pre-line;margin:auto;font-size:25px;color:#fff;text-shadow:0 2px 8px #000,0 0 4px #000}
