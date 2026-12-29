@@ -69,7 +69,8 @@ button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;
 @keyframes glow{from{box-shadow:0 0 8px #ffd98a66}to{box-shadow:0 0 28px #ffd98acc}}
 body:has(#zoom) #next{visibility:hidden;animation:none}
 canvas{width:100%;height:var(--full)}
-#last{font-family:'Great Vibes',cursive;font-weight:400;font-size:52px}
+#final{padding:0}
+#last{font-family:'Great Vibes',cursive;font-weight:400;font-size:42px}
 #stage{position:absolute;z-index:0;left:0;right:0;bottom:45px;display:flex;justify-content:center;pointer-events:none}
 #stage #tree{width:min(70vw,calc(var(--h) * .34));filter:brightness(.7) drop-shadow(0 12px 22px #0008)}
 #lock{justify-content:flex-start;padding-top:calc(var(--h) * .09);gap:14px}
@@ -98,7 +99,7 @@ body.locked #moon{filter:blur(2px) drop-shadow(0 0 18px #fff3cf)}
 #stage{top:0;bottom:auto;height:calc(var(--h) - max(12px,calc(var(--h) * .02)));align-items:flex-end}
 #zoom{position:fixed;top:0;left:0;width:100%;height:var(--full);padding-bottom:calc(var(--full) - var(--h));z-index:8;display:flex;align-items:center;justify-content:center;background:#050a1cd9}
 #ball{width:min(340px,86vw);aspect-ratio:1;border-radius:50%;display:flex;padding:40px;overflow:hidden;box-shadow:0 0 60px #ffe9bd88,inset -24px -24px 60px #0008}
-#ball p{white-space:pre-line;margin:auto;font-size:25px;color:#fff;text-shadow:0 2px 8px #000,0 0 4px #000}
+#ball p{white-space:pre-line;margin:auto;font-family:'Marck Script',cursive;font-weight:400;font-size:min(29px,7.1vw);line-height:1.35;color:#fff;text-shadow:0 2px 8px #000,0 0 4px #000}
 </style>
 </head>
 <body class="locked">
@@ -192,7 +193,7 @@ const MEMORIES = [
   "21 апреля 2026 —\nдень, с которого всё началось",
   "22 апреля —\nя впервые увидел тебя",
   "16 октября 2026 —\nдень, когда мы решили быть вместе",
-  "«Я тебя люблю» —\nслова, которые я запомню навсегда",
+  "«Я тебя люблю»\u00a0—\nслова, которые я запомню навсегда",
   "19 декабря —\nя впервые услышал твой голос",
   "Я всегда буду помнить стикеры, которые ты мне отправляешь)"
 ];
@@ -374,7 +375,7 @@ draw();
 $("boom").onclick = () => {
   show("final");
   const last = $("last");
-  const big = () => launch(cv.width/2, parseFloat(document.documentElement.style.getPropertyValue("--h"))/4, heart, "#ff3d71");
+  const big = () => launch(cv.width/2, parseFloat(document.documentElement.style.getPropertyValue("--h"))/4 - 2.5*Math.min(cv.width, cv.height)/38, heart, "#ff3d71");
   const small = () => launch(rnd(.1, .9)*cv.width, rnd(.08, .35)*cv.height, burst, colors[Math.random()*colors.length|0]);
   big();
   for (let i = 0; i < 4; i++) setTimeout(small, i*250);
