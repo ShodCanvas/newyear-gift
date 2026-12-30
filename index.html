@@ -405,6 +405,7 @@ $("boom").onclick = () => {
   setTimeout(() => last.animate({opacity:[1,0], transform:["scale(1)","scale(1.5)"]}, {duration:700, fill:"forwards"}), 4300);
   setTimeout(() => {
     last.getAnimations().forEach(x => x.cancel());
+    last.style.top = "-30px"; // признание чуть выше середины
     say(FINAL);
     last.animate({scale:["1","1.08","1"]}, {duration:1200, delay:900, iterations:Infinity});
   }, 5000);
@@ -432,8 +433,21 @@ document.querySelectorAll(".toy").forEach(toy => toy.addEventListener("click", (
     ball.animate([{transform:"scale(.4)",opacity:0},{transform:"scale(1)",opacity:1}], {duration:450, easing:"ease-out", fill:"forwards"});
   }
   ball.focus();
-  z.onclick = () => z.remove();
-  ball.onkeydown = e => { if (["Enter","Escape"," "].includes(e.key)) { e.preventDefault(); z.remove(); } };
+  // закрытие: шарик улетает обратно на своё место на ёлке
+  let closing = false;
+  const close = () => {
+    if (closing) return;
+    closing = true;
+    if (!z.animate) return z.remove();
+    const to = toy.getBoundingClientRect(), from = ball.getBoundingClientRect();
+    const x = to.x + to.width/2 - from.x - from.width/2, y = to.y + to.height/2 - from.y - from.height/2;
+    ball.animate([{transform:"none", opacity:1}, {transform:`translate(${x}px,${y}px) scale(${to.width/from.width})`, opacity:.6}],
+      {duration:500, easing:"cubic-bezier(.5,0,.3,1)", fill:"forwards"});
+    z.animate([{opacity:1}, {opacity:1, offset:.6}, {opacity:0}], {duration:500, fill:"forwards"}).onfinish = () => z.remove();
+    z.animate({backgroundColor:["#050a1cd9","#050a1c00"]}, {duration:350, fill:"forwards"});
+  };
+  z.onclick = close;
+  ball.onkeydown = e => { if (["Enter","Escape"," "].includes(e.key)) { e.preventDefault(); close(); } };
 }));
 
 // ====== Приближение к ёлке ======
@@ -454,13 +468,15 @@ async function approach(){
   $("memory").before(tree);
   const to = tree.getBoundingClientRect();
   tree.style.transformOrigin = "0 0";
+  tree.style.willChange = "transform, filter";
   const move = tree.animate([
-    {transform:`translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.width / to.width})`, opacity:.35},
-    {transform:"none", opacity:1}], {duration:opt.duration, easing:opt.easing});
+    {transform:`translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.width / to.width})`, filter:"blur(3px) brightness(.65)"},
+    {transform:"none", filter:"blur(0px) brightness(1)"}], {duration:opt.duration, easing:opt.easing});
   // мир расходится в стороны, как будто мы идём вперёд
   $("moon").animate({transform:["translate(0px,0px) rotate(-20deg)","translate(30px,-20px) rotate(-20deg)"]}, opt);
   $("forest").querySelectorAll("h2,#days").forEach(el => el.animate([{opacity:0},{opacity:0, offset:.7},{opacity:1}], opt.duration));
   await move.finished;
+  tree.style.willChange = "";
   root.style.overflow = "";
 }
 </script>
