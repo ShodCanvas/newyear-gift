@@ -55,7 +55,6 @@ button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;
 #star svg{display:block;width:100%;height:100%;overflow:visible}
 #star.lit{fill:#ffe27a;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #star.lit svg{visibility:hidden}
-#tree #star canvas{position:absolute;left:50%;top:50%;width:180px;height:180px;margin:-90px 0 0 -90px;z-index:auto;pointer-events:none}
 .card{max-width:480px;width:100%;padding:24px;border-radius:18px;background:#ffffff14;border:1px solid #ffe9bd55;backdrop-filter:blur(10px);white-space:pre-wrap}
 #memory{min-height:90px;font-size:22px}
 #letter{backdrop-filter:none;text-align:left;color:#3a2a18;border:0;border-radius:4px;font-family:'Caveat',cursive;font-size:26px;line-height:32px;background:repeating-linear-gradient(rgba(184,148,95,0) 0 31px,#b8945f44 31px 32px) 0 24px,#fbf3e0;box-shadow:0 18px 50px #000a}
@@ -287,41 +286,37 @@ function starTitle(){
     title.animate({opacity:[0,1]}, {duration:450, fill:"forwards"});
   };
 }
-// звезда, свечение и кольцо рисуются вместе на одном холсте, поэтому между слоями нет стыков
-function glowStar(star){
-  const cv = document.createElement("canvas"), k = Math.min(devicePixelRatio || 1, 2);
-  cv.width = cv.height = 180*k;
-  star.append(cv);
-  const g = cv.getContext("2d");
-  const path = new Path2D(star.querySelector("path").getAttribute("d"));
-  const size = star.offsetWidth, start = performance.now();
-  const wave = (t, ms) => (1 - Math.cos(Math.PI*t/ms))/2; // плавно 0 → 1 → 0
-  const frame = now => {
-    requestAnimationFrame(frame);
-    if ($("stage").hidden) return;
-    const t = Math.max(0, now - start);
-    g.setTransform(k, 0, 0, k, 90*k, 90*k);
-    g.clearRect(-90, -90, 180, 180);
-    const glow = g.createRadialGradient(0, 0, 0, 0, 0, 75);
-    glow.addColorStop(0, "rgba(255,213,74,.53)");
-    glow.addColorStop(.4, "rgba(255,179,0,.2)");
-    glow.addColorStop(.75, "rgba(255,179,0,0)");
-    g.globalAlpha = .4 + .6*wave(t, 900);
-    g.fillStyle = glow; g.fillRect(-75, -75, 150, 150);
-    const r = (t % 1400)/1400, out = 1 - (1 - r)**2;
-    g.globalAlpha = 1 - out;
-    g.strokeStyle = "#ffe27a"; g.lineWidth = 2;
-    g.beginPath(); g.arc(0, 0, 40*(.5 + 1.4*out), 0, 7); g.stroke();
-    g.globalAlpha = 1;
-    const beat = size/100*(1 + .25*wave(t, 1200));
-    g.scale(beat, beat); g.translate(-50, -50);
-    g.fillStyle = "#ffe27a"; g.fill(path);
-  };
-  frame(start);
+// горящая звезда рисуется на общем холсте со снегом: у неё нет своего слоя, а значит и его краёв
+let glowFrom = 0;
+function drawStar(){
+  if (!glowFrom || $("stage").hidden) return;
+  const star = $("star"), box = star.getBoundingClientRect();
+  const k = cv.width / cv.clientWidth, t = performance.now() - glowFrom;
+  const fade = +getComputedStyle($("stage")).opacity; // гаснет вместе с ёлкой
+  const wave = ms => (1 - Math.cos(Math.PI*t/ms))/2;   // плавно 0 → 1 → 0
+  c.save();
+  c.globalCompositeOperation = "source-over";
+  c.scale(k, k);
+  c.translate(box.x + box.width/2, box.y + box.height/2);
+  const glow = c.createRadialGradient(0, 0, 0, 0, 0, 75);
+  glow.addColorStop(0, "rgba(255,213,74,.53)");
+  glow.addColorStop(.4, "rgba(255,179,0,.2)");
+  glow.addColorStop(1, "rgba(255,179,0,0)");
+  c.globalAlpha = fade*(.4 + .6*wave(900));
+  c.fillStyle = glow; c.beginPath(); c.arc(0, 0, 75, 0, 7); c.fill();
+  const r = (t % 1400)/1400, out = 1 - (1 - r)**2;
+  c.globalAlpha = fade*(1 - out);
+  c.strokeStyle = "#ffe27a"; c.lineWidth = 2;
+  c.beginPath(); c.arc(0, 0, 40*(.5 + 1.4*out), 0, 7); c.stroke();
+  c.globalAlpha = fade;
+  const beat = box.width/100*(1 + .25*wave(1200));
+  c.scale(beat, beat); c.translate(-50, -50);
+  c.fillStyle = "#ffe27a"; c.fill(new Path2D(star.querySelector("path").getAttribute("d")));
+  c.restore();
 }
 function lightStar(){
   const star = $("star");
-  glowStar(star);
+  glowFrom = performance.now();
   star.classList.add("lit");
   star.setAttribute("role", "button");
   star.setAttribute("aria-label", "Открыть письмо");
@@ -494,6 +489,7 @@ function draw(){
     dot(q.x, q.y, q.r, q.color, alpha*(Math.random() < .08 ? .3 : 1));
   }
   sparks = sparks.filter(q => q.life > 0);
+  drawStar();
   c.globalAlpha = 1;
   requestAnimationFrame(draw);
 }
