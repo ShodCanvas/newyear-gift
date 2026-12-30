@@ -53,6 +53,8 @@ button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;
 #star{position:absolute;left:50%;top:-4px;translate:-50% 0;font-size:54px;line-height:1.2;color:#8a7a5a;transition:.8s}
 #star.lit{color:#ffe27a;text-shadow:0 0 14px #ffd54a;cursor:pointer;padding:0 16px;-webkit-tap-highlight-color:transparent;animation:beat .9s ease-in-out infinite alternate;will-change:transform}
 #star.lit::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(#ffd54a88,#ffb30033 40%,transparent 70%);pointer-events:none;z-index:-1;animation:halo .9s ease-in-out infinite alternate;will-change:opacity}
+#star.lit::after{content:"";position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px;border-radius:50%;border:2px solid #ffe27a;pointer-events:none;animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(1.9);opacity:0}}
 @keyframes beat{to{transform:scale(1.3)}}
 @keyframes halo{from{opacity:.4}}
 .card{max-width:480px;width:100%;padding:24px;border-radius:18px;background:#ffffff14;border:1px solid #ffe9bd55;backdrop-filter:blur(10px);white-space:pre-wrap}
@@ -262,7 +264,7 @@ MEMORIES.slice(0, spots.length).forEach((text, i) => {
     $("memory").textContent = text;
     if (b.classList.contains("done")) return;
     b.classList.add("done");
-    if (++opened === Math.min(MEMORIES.length, spots.length)) { lightStar(); }
+    ++opened;
   };
   $("tree").append(b);
 });
@@ -273,6 +275,8 @@ function lightStar(){
   star.setAttribute("aria-label", "Открыть письмо");
   star.tabIndex = 0;
   $("forest").querySelector("h2").textContent = "Нажми на звезду";
+  const r = star.getBoundingClientRect(), x = (r.x + r.width/2)/2, y = (r.y + r.height/2)/2;
+  [0, 500, 1000].forEach(ms => setTimeout(() => { if (star.offsetParent) burst(x, y, "#ffd54a"); }, ms));
 }
 const openMail = () => { if ($("star").classList.contains("lit")) show("mail"); };
 $("star").onclick = openMail;
@@ -431,15 +435,19 @@ document.querySelectorAll(".toy").forEach(toy => toy.addEventListener("click", (
   ball.focus();
   // закрытие: шарик улетает обратно на своё место на ёлке
   let closing = false;
+  const finish = () => {
+    z.remove();
+    if (opened === Math.min(MEMORIES.length, spots.length) && !$("star").classList.contains("lit")) lightStar();
+  };
   const close = () => {
     if (closing) return;
     closing = true;
-    if (!z.animate) return z.remove();
+    if (!z.animate) return finish();
     const to = toy.getBoundingClientRect(), from = ball.getBoundingClientRect();
     const x = to.x + to.width/2 - from.x - from.width/2, y = to.y + to.height/2 - from.y - from.height/2;
     ball.animate([{transform:"none", opacity:1}, {transform:`translate(${x}px,${y}px) scale(${to.width/from.width})`, opacity:.6}],
       {duration:500, easing:"cubic-bezier(.5,0,.3,1)", fill:"forwards"});
-    z.animate([{opacity:1}, {opacity:1, offset:.6}, {opacity:0}], {duration:500, fill:"forwards"}).onfinish = () => z.remove();
+    z.animate([{opacity:1}, {opacity:1, offset:.6}, {opacity:0}], {duration:500, fill:"forwards"}).onfinish = finish;
     z.animate({backgroundColor:["#050a1cd9","#050a1c00"]}, {duration:350, fill:"forwards"});
   };
   z.onclick = close;
