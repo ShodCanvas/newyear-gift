@@ -48,7 +48,7 @@ button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;
 .light{animation:t 1.8s infinite alternate}
 @keyframes t{to{opacity:.25}}
 .toy{position:absolute;width:40px;height:40px;margin:-20px;padding:0;border-radius:50%;background-image:radial-gradient(circle at 32% 28%,#fff 0 6%,#fff6 14%,transparent 34%,#0007 100%)!important;box-shadow:0 0 16px #ffe9bd99}
-.toy::before{content:"";position:absolute;left:14px;top:-7px;width:12px;height:9px;border-radius:3px;background:linear-gradient(90deg,#a97b22,#ffe6a6,#a97b22)}
+.toy::before{content:"";position:absolute;left:50%;translate:-50% 0;top:-1.9cqw;width:3.3cqw;height:2.5cqw;border-radius:3px;background:linear-gradient(90deg,#a97b22,#ffe6a6,#a97b22)}
 .toy.done{filter:brightness(.7);box-shadow:none}
 #star{position:absolute;left:50%;top:-4px;translate:-50% 0;font-size:54px;line-height:1.2;color:#8a7a5a;transition:.8s}
 #star.lit{color:#ffe27a;text-shadow:0 0 14px #ffd54a;cursor:pointer;padding:0 16px;-webkit-tap-highlight-color:transparent;animation:beat .9s ease-in-out infinite alternate;will-change:transform}
@@ -71,8 +71,6 @@ button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;
 canvas{width:100%;height:var(--full)}
 #final{padding:0}
 #last{font-family:'Great Vibes',cursive;font-weight:400;font-size:42px}
-#stage{position:absolute;z-index:0;left:0;right:0;bottom:45px;display:flex;justify-content:center;pointer-events:none}
-#stage #tree{width:min(70vw,calc(var(--h) * .34))}
 #lock{justify-content:flex-start;padding-top:calc(var(--h) * .09);gap:14px}
 #lock{padding:calc(var(--h) * .06) 16px 16px}
 #lock{padding-top:min(112px,calc(var(--h) * .14));gap:16px}
@@ -86,20 +84,21 @@ canvas{width:100%;height:var(--full)}
 #pad button{width:min(70px,calc(var(--h) * .09));aspect-ratio:1;padding:0;border-radius:50%;font:600 26px/1 system-ui,sans-serif;color:#f6efe2;background:#0d1028e0;border:1px solid #ffffff22;box-shadow:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #pad button{outline:none}
 #pad button:focus-visible{border-color:#ffe9bd}
-#stage{bottom:calc(var(--under) + 12px)}
-#stage #tree{width:min(64vw,calc(var(--h) * .31))}
 #forest{justify-content:flex-start;gap:12px;padding:calc(var(--h) * .04) 16px 12px}
-#forest #tree{margin-top:auto;flex:none;width:min(620px,94vw,calc((100vh - 320px) * .75));width:min(620px,94vw,calc((var(--h) - 320px) * .75))}
 #tree{container-type:inline-size}
 .toy{width:40px;height:40px;margin:-20px;width:11cqw;height:11cqw;margin:-5.5cqw}
 #star{font-size:54px;font-size:15cqw}
 #hills{position:fixed;height:var(--hill);overflow:visible}
 #forest{padding-bottom:max(12px,calc(var(--h) * .02))}
-#stage{position:fixed;bottom:max(12px,calc(var(--h) * .02))}
 #lock,#forest{height:100%}
 #zoom{position:fixed;top:0;left:0;width:100%;height:var(--full);padding-bottom:calc(var(--full) - var(--h));z-index:8;display:flex;align-items:center;justify-content:center;background:#050a1cd9}
 #ball{width:min(340px,86vw);aspect-ratio:1;border-radius:50%;display:flex;padding:40px;overflow:hidden;box-shadow:0 0 60px #ffe9bd88,inset -24px -24px 60px #0008}
 #ball p{white-space:pre-line;width:100%;text-align:center;text-wrap:balance;margin:auto;font-family:'Marck Script',cursive;font-weight:400;font-size:min(29px,7.1vw);line-height:1.35;color:#fff;text-shadow:0 2px 8px #000,0 0 4px #000}
+#stage{position:fixed;z-index:0;left:0;right:0;bottom:max(12px,calc(var(--h) * .02));display:flex;justify-content:center;pointer-events:none}
+#stage #tree{flex:none;width:min(620px,94vw,calc((var(--h) - 320px) * .75));transform-origin:50% 100%;will-change:transform}
+body.locked #stage #tree{transform:scale(var(--k,.6))}
+body:not(.locked) #tree{pointer-events:auto}
+#forest{pointer-events:none}
 </style>
 </head>
 <body class="locked">
@@ -148,12 +147,13 @@ canvas{width:100%;height:var(--full)}
 <i class="st" style="left:40.01%;top:60.04%;animation-delay:1.4s"></i>
 <i class="st" style="left:43.54%;top:44.55%;animation-delay:0.98s"></i>
 
+</div>
+
 <div id="stage">
   <div id="tree">
     <svg id="fir" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f9b6c"/><stop offset="1" stop-color="#0b3d30"/></linearGradient></defs><path d="M134 345h32v42h-32z" fill="#5a3620"/><path d="M150 215Q199.7 315 292 360Q274.25 380 256.5 360Q238.75 380 221 360Q203.25 380 185.5 360Q167.75 380 150 360Q132.25 380 114.5 360Q96.75 380 79 360Q61.25 380 43.5 360Q25.75 380 8 360Q100.3 315 150 215Z" fill="url(#g)" stroke="#5fc79355"/><path d="M64.8 332Q150 374 235.2 324" fill="none" stroke="#e8c36a" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/><circle class="light" style="animation-delay:0.79s" cx="61.25" cy="354.07" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:1.17s" cx="96.75" cy="357.65" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:1.54s" cx="132.25" cy="359.73" r="3" fill="#8fd8ff"/><circle class="light" style="animation-delay:1.9s" cx="167.75" cy="359.73" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:0.28s" cx="203.25" cy="357.66" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:0.64s" cx="238.75" cy="354.08" r="3" fill="#8fd8ff"/><path d="M150 160Q192.7 260 272 305Q256.75 325 241.5 305Q226.25 325 211 305Q195.75 325 180.5 305Q165.25 325 150 305Q134.75 325 119.5 305Q104.25 325 89 305Q73.75 325 58.5 305Q43.25 325 28 305Q107.3 260 150 160Z" fill="url(#g)" stroke="#5fc79355"/><path d="M76.8 277Q150 319 223.2 269" fill="none" stroke="#e8c36a" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/><circle class="light" style="animation-delay:0.08s" cx="73.75" cy="299.07" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:0.45s" cx="104.25" cy="302.65" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:0.82s" cx="134.75" cy="304.73" r="3" fill="#8fd8ff"/><circle class="light" style="animation-delay:1.19s" cx="165.25" cy="304.73" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:1.56s" cx="195.75" cy="302.66" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:1.93s" cx="226.25" cy="299.08" r="3" fill="#8fd8ff"/><path d="M150 110Q185.7 200 252 245Q239.25 265 226.5 245Q213.75 265 201 245Q188.25 265 175.5 245Q162.75 265 150 245Q137.25 265 124.5 245Q111.75 265 99 245Q86.25 265 73.5 245Q60.75 265 48 245Q114.3 200 150 110Z" fill="url(#g)" stroke="#5fc79355"/><path d="M88.8 217Q150 259 211.2 209" fill="none" stroke="#e8c36a" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/><circle class="light" style="animation-delay:1.43s" cx="86.25" cy="239.07" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:1.8s" cx="111.75" cy="242.65" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:0.17s" cx="137.25" cy="244.73" r="3" fill="#8fd8ff"/><circle class="light" style="animation-delay:0.54s" cx="162.75" cy="244.73" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:0.91s" cx="188.25" cy="242.66" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:1.28s" cx="213.75" cy="239.08" r="3" fill="#8fd8ff"/><path d="M150 70Q178 140 230 185Q220 205 210 185Q200 205 190 185Q180 205 170 185Q160 205 150 185Q140 205 130 185Q120 205 110 185Q100 205 90 185Q80 205 70 185Q122 140 150 70Z" fill="url(#g)" stroke="#5fc79355"/><path d="M102 157Q150 199 198 149" fill="none" stroke="#e8c36a" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/><circle class="light" style="animation-delay:0.91s" cx="100" cy="179.07" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:1.28s" cx="120" cy="182.65" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:1.65s" cx="140" cy="184.73" r="3" fill="#8fd8ff"/><circle class="light" style="animation-delay:0.02s" cx="160" cy="184.73" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:0.39s" cx="180" cy="182.66" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:0.76s" cx="200" cy="179.08" r="3" fill="#8fd8ff"/><path d="M150 34Q169.6 80 206 125Q199 145 192 125Q185 145 178 125Q171 145 164 125Q157 145 150 125Q143 145 136 125Q129 145 122 125Q115 145 108 125Q101 145 94 125Q130.4 80 150 34Z" fill="url(#g)" stroke="#5fc79355"/><path d="M116.4 97Q150 139 183.6 89" fill="none" stroke="#e8c36a" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/><circle class="light" style="animation-delay:0.44s" cx="115" cy="119.07" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:0.81s" cx="129" cy="122.65" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:1.18s" cx="143" cy="124.73" r="3" fill="#8fd8ff"/><circle class="light" style="animation-delay:1.55s" cx="157" cy="124.73" r="3" fill="#ffe27a"/><circle class="light" style="animation-delay:1.92s" cx="171" cy="122.66" r="3" fill="#ff8fab"/><circle class="light" style="animation-delay:0.29s" cx="185" cy="119.08" r="3" fill="#8fd8ff"/><rect x="22" y="366" width="52" height="34" rx="3" fill="#a61e35"/><path d="M48 366V400M22 376h52" stroke="#ffe6a6" stroke-width="5"/><path d="M48 366c-18-18-22 6 0 0c18-18 22 6 0 0" fill="#ffe6a6"/><rect x="220" y="370" width="46" height="30" rx="3" fill="#2b5f9e"/><path d="M243 370V400M220 380h46" stroke="#ffe6a6" stroke-width="5"/><path d="M243 370c-18-18-22 6 0 0c18-18 22 6 0 0" fill="#ffe6a6"/><rect x="70" y="378" width="34" height="22" rx="3" fill="#7a3d8f"/><path d="M87 378V400M70 388h34" stroke="#ffe6a6" stroke-width="5"/><path d="M87 378c-18-18-22 6 0 0c18-18 22 6 0 0" fill="#ffe6a6"/></svg>
     <div id="star">★</div>
   </div>
-</div>
 </div>
 
 <section id="lock" class="on">
@@ -201,7 +201,7 @@ const FINAL = "Я тебя люблю";
 // =======================================
 
 const $ = id => document.getElementById(id);
-const show = id => { document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id)); scrollTo(0,0); };
+const show = id => { document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id)); $("stage").hidden = id !== "lock" && id !== "forest"; scrollTo(0,0); };
 
 // Свайпы работают только в письме, когда его есть куда листать
 addEventListener("touchmove", e => {
@@ -461,34 +461,33 @@ document.querySelectorAll(".toy").forEach(toy => toy.addEventListener("click", (
 }));
 
 // ====== Приближение к ёлке ======
+// во сколько раз ёлка на экране пароля меньше, чем на следующем
+function treeScale(){
+  const h = parseFloat(document.documentElement.style.getPropertyValue("--h"));
+  const k = Math.min(innerWidth * .64, h * .31) / $("tree").offsetWidth;
+  document.documentElement.style.setProperty("--k", k);
+  return k;
+}
+treeScale();
+addEventListener("resize", () => { if (document.body.classList.contains("locked")) treeScale(); });
+
 async function approach(){
-  const tree = $("tree"), lock = $("lock"), root = document.documentElement;
+  const tree = $("tree"), lock = $("lock");
   if (!lock.animate) {
     show("forest");
     document.body.classList.remove("locked");
-    $("memory").before(tree);
     return;
   }
   const opt = {duration:2200, easing:"cubic-bezier(.65,0,.35,1)", fill:"forwards"};
   await lock.animate({opacity:[1,0]}, {duration:400, fill:"forwards"}).finished;
-  const from = tree.getBoundingClientRect();
-  root.style.overflow = "hidden";
+  const k = treeScale();
+  // меняется только масштаб: ёлка не переносится и не перестраивается
+  tree.animate([{transform:`scale(${k})`}, {transform:"scale(1)"}], {duration:opt.duration, easing:opt.easing});
   show("forest");
   document.body.classList.remove("locked");
-  $("memory").before(tree);
-  const to = tree.getBoundingClientRect();
-  // растём от нижней середины: вбок ёлка не сдвигается совсем
-  tree.style.transformOrigin = "50% 100%";
-  tree.style.willChange = "transform";
-  const move = tree.animate([
-    {transform:`translateY(${from.bottom - to.bottom}px) scale(${from.width / to.width})`},
-    {transform:"translateY(0px) scale(1)"}], {duration:opt.duration, easing:opt.easing});
   // мир расходится в стороны, как будто мы идём вперёд
   $("moon").animate({transform:["translate(0px,0px) rotate(-20deg)","translate(30px,-20px) rotate(-20deg)"]}, opt);
   $("forest").querySelectorAll("h2,#days").forEach(el => el.animate([{opacity:0},{opacity:0, offset:.7},{opacity:1}], opt.duration));
-  await move.finished;
-  tree.style.willChange = "";
-  root.style.overflow = "";
 }
 </script>
 </body>
