@@ -84,7 +84,8 @@ canvas{width:100%;height:var(--full)}
 #dots i.full{background:#ffe9bd;box-shadow:0 0 10px #ffc86a}
 #pad{display:grid;grid-template-columns:repeat(3,auto);gap:min(14px,calc(var(--h) * .016)) 22px}
 #pad button{width:min(70px,calc(var(--h) * .09));aspect-ratio:1;padding:0;border-radius:50%;font:600 26px/1 system-ui,sans-serif;color:#f6efe2;background:#0d1028e0;border:1px solid #ffffff22;box-shadow:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-#pad button:active{background:#ffe9bd55}
+#pad button{outline:none}
+#pad button:focus-visible{border-color:#ffe9bd}
 #stage{bottom:calc(var(--under) + 12px)}
 #stage #tree{width:min(64vw,calc(var(--h) * .31))}
 #forest{justify-content:flex-start;gap:12px;padding:calc(var(--h) * .04) 16px 12px}
@@ -244,7 +245,14 @@ function press(key){
   $("dots").classList.remove("shake"); void $("dots").offsetWidth; $("dots").classList.add("shake");
   setTimeout(() => { code = ""; [...$("dots").children].forEach(d => d.classList.remove("full")); }, 450);
 }
-$("pad").onclick = e => { const b = e.target.closest("button"); if (b) press(b.textContent); };
+$("pad").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  // короткая вспышка, которая гаснет сама и не «залипает»
+  if (b.animate) b.animate({backgroundColor:["#ffe9bd55","#0d1028e0"]}, 180);
+  b.blur();
+  press(b.textContent);
+};
 addEventListener("keydown", e => {
   if (/^\d$/.test(e.key)) press(e.key);
   if (e.key === "Backspace") press("⌫");
@@ -469,11 +477,12 @@ async function approach(){
   document.body.classList.remove("locked");
   $("memory").before(tree);
   const to = tree.getBoundingClientRect();
-  tree.style.transformOrigin = "0 0";
+  // растём от нижней середины: вбок ёлка не сдвигается совсем
+  tree.style.transformOrigin = "50% 100%";
   tree.style.willChange = "transform";
   const move = tree.animate([
-    {transform:`translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.width / to.width})`},
-    {transform:"none"}], {duration:opt.duration, easing:opt.easing});
+    {transform:`translateY(${from.bottom - to.bottom}px) scale(${from.width / to.width})`},
+    {transform:"translateY(0px) scale(1)"}], {duration:opt.duration, easing:opt.easing});
   // мир расходится в стороны, как будто мы идём вперёд
   $("moon").animate({transform:["translate(0px,0px) rotate(-20deg)","translate(30px,-20px) rotate(-20deg)"]}, opt);
   $("forest").querySelectorAll("h2,#days").forEach(el => el.animate([{opacity:0},{opacity:0, offset:.7},{opacity:1}], opt.duration));
