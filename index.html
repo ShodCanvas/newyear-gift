@@ -29,7 +29,7 @@
 :root{--h:100vh;--full:100vh;--hill:max(170px,calc(var(--h) * .23))}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
 html{background:#070d24}
-#bg{position:fixed;z-index:0;top:0;left:0;width:100%;height:var(--full);overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 20% 15%,#2b5d7a88,transparent 55%),radial-gradient(ellipse at 85% 45%,#6a3d8a66,transparent 55%),linear-gradient(#070d24,#152552 calc(var(--h) * .6),#35497f var(--h))}
+#bg{position:fixed;z-index:0;top:0;left:0;width:100%;height:var(--full);overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 20% 15%,#2b5d7a88,rgba(43,93,122,0) 55%),radial-gradient(ellipse at 85% 45%,#6a3d8a66,rgba(106,61,138,0) 55%),linear-gradient(#070d24,#152552 calc(var(--h) * .6),#35497f var(--h))}
 body{color:#f6efe2;font:500 20px/1.5 'Cormorant Garamond',serif;text-align:center}
 canvas{position:fixed;top:0;left:0;pointer-events:none;z-index:2}
 section{display:none;position:fixed;top:0;left:0;width:100%;height:var(--h);overflow:hidden;padding:32px 20px 90px;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:1}
@@ -48,21 +48,21 @@ button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;
 #tree svg{width:100%;height:100%;overflow:visible}
 .light{animation:t 1.8s infinite alternate}
 @keyframes t{to{opacity:.25}}
-.toy{position:absolute;width:40px;height:40px;margin:-20px;padding:0;border-radius:50%;background-image:radial-gradient(circle at 32% 28%,#fff 0 6%,#fff6 14%,transparent 34%,#0007 100%)!important;box-shadow:0 0 16px #ffe9bd99}
+.toy{position:absolute;width:40px;height:40px;margin:-20px;padding:0;border-radius:50%;background-image:radial-gradient(circle at 32% 28%,#fff 0 6%,#fff6 14%,rgba(255,255,255,0) 34%,#0007 100%)!important;box-shadow:0 0 16px #ffe9bd99}
 .toy::before{content:"";position:absolute;left:50%;translate:-50% 0;top:-1.9cqw;width:3.3cqw;height:2.5cqw;border-radius:3px;background:linear-gradient(90deg,#a97b22,#ffe6a6,#a97b22)}
 .toy.done{filter:brightness(.7);box-shadow:none}
 #star{position:absolute;left:42.5%;top:0;width:15%;aspect-ratio:1;fill:#8a7a5a;transition:fill .8s}
 #star svg{display:block;width:100%;height:100%;overflow:visible}
 #star.lit{fill:#ffe27a;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #star.lit svg{animation:beat 1.2s ease-in-out infinite alternate;will-change:transform}
-#star.lit::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(#ffd54a88,#ffb30033 40%,transparent 70%);pointer-events:none;z-index:-1;animation:halo .9s ease-in-out infinite alternate;will-change:opacity}
+#star.lit::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(#ffd54a88,#ffb30033 40%,rgba(255,179,0,0) 70%);pointer-events:none;z-index:-1;animation:halo .9s ease-in-out infinite alternate;will-change:opacity}
 #star.lit::after{content:"";position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px;border-radius:50%;border:2px solid #ffe27a;pointer-events:none;animation:ring 1.4s ease-out infinite}
 @keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(1.9);opacity:0}}
 @keyframes beat{from{transform:scale(1)}to{transform:scale(1.25)}}
 @keyframes halo{from{opacity:.4}}
 .card{max-width:480px;width:100%;padding:24px;border-radius:18px;background:#ffffff14;border:1px solid #ffe9bd55;backdrop-filter:blur(10px);white-space:pre-wrap}
 #memory{min-height:90px;font-size:22px}
-#letter{backdrop-filter:none;text-align:left;color:#3a2a18;border:0;border-radius:4px;font-family:'Caveat',cursive;font-size:26px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#b8945f44 31px 32px) 0 24px,#fbf3e0;box-shadow:0 18px 50px #000a}
+#letter{backdrop-filter:none;text-align:left;color:#3a2a18;border:0;border-radius:4px;font-family:'Caveat',cursive;font-size:26px;line-height:32px;background:repeating-linear-gradient(rgba(184,148,95,0) 0 31px,#b8945f44 31px 32px) 0 24px,#fbf3e0;box-shadow:0 18px 50px #000a}
 #env{background:none;box-shadow:none;padding:0;width:min(260px,70vw);animation:f 3s ease-in-out infinite}
 @keyframes f{50%{transform:translateY(-10px)}}
 #mute{position:fixed;right:12px;bottom:12px;z-index:9;padding:8px 14px;display:none}
@@ -463,7 +463,7 @@ document.querySelectorAll(".toy").forEach(toy => toy.addEventListener("click", (
   ball.append(p);
   z.append(ball);
   document.body.append(z);
-  ball.style.background = "radial-gradient(circle at 30% 25%,#fff9,transparent 30%), " + (toy.style.backgroundColor || "#8a7a5a");
+  ball.style.background = "radial-gradient(circle at 30% 25%,#fff9,rgba(255,255,255,0) 30%), " + (toy.style.backgroundColor || "#8a7a5a");
   if (z.animate) {
     z.animate([{opacity:0},{opacity:1}], {duration:300, fill:"forwards"});
     ball.animate([{transform:"scale(.4)",opacity:0},{transform:"scale(1)",opacity:1}], {duration:450, easing:"ease-out", fill:"forwards"});
