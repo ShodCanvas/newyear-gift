@@ -59,7 +59,7 @@ button{background:linear-gradient(#ffe6a6,#d9a441);color:#3b2604;cursor:pointer;
 @keyframes halo{from{opacity:.4}}
 .card{max-width:480px;width:100%;padding:24px;border-radius:18px;background:#ffffff14;border:1px solid #ffe9bd55;backdrop-filter:blur(10px);white-space:pre-wrap}
 #memory{min-height:90px;font-size:22px}
-#letter{text-align:left;color:#3a2a18;border:0;border-radius:4px;font-size:22px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#b8945f44 31px 32px) 0 24px,#fbf3e0;box-shadow:0 18px 50px #000a}
+#letter{backdrop-filter:none;text-align:left;color:#3a2a18;border:0;border-radius:4px;font-size:22px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#b8945f44 31px 32px) 0 24px,#fbf3e0;box-shadow:0 18px 50px #000a}
 #env{background:none;box-shadow:none;padding:0;width:min(260px,70vw);animation:f 3s ease-in-out infinite}
 @keyframes f{50%{transform:translateY(-10px)}}
 #mute{position:fixed;right:12px;bottom:12px;z-index:9;padding:8px 14px;display:none}
@@ -76,7 +76,7 @@ canvas{width:100%;height:var(--full)}
 #lock{padding-top:min(112px,calc(var(--h) * .14));gap:16px}
 #lock h1{padding:0 44px}
 #hint{font-size:23px;font-weight:600;color:#ffe9bd;padding:9px 16px;border:1px solid #ffd98a;border-radius:18px;background:#0d1028b3;box-shadow:0 0 18px #ffc86a66}
-#forest h2{padding:0 44px}
+#forest h2,#mail h2{padding:0 44px}
 #dots{display:flex;gap:16px}
 #dots i{width:14px;height:14px;border-radius:50%;border:1px solid #ffe9bd}
 #dots i.full{background:#ffe9bd;box-shadow:0 0 10px #ffc86a}
@@ -272,17 +272,25 @@ MEMORIES.slice(0, spots.length).forEach((text, i) => {
     $("memory").textContent = text;
     if (b.classList.contains("done")) return;
     b.classList.add("done");
-    ++opened;
+    if (++opened === Math.min(MEMORIES.length, spots.length)) starTitle();
   };
   $("tree").append(b);
 });
+// заголовок меняется заранее, пока открыт последний шарик, и плавно
+function starTitle(){
+  const title = $("forest").querySelector("h2"), text = "Нажми на звезду";
+  if (!title.animate) return title.textContent = text;
+  title.animate({opacity:[1,0]}, {duration:250, fill:"forwards"}).onfinish = () => {
+    title.textContent = text;
+    title.animate({opacity:[0,1]}, {duration:450, fill:"forwards"});
+  };
+}
 function lightStar(){
   const star = $("star");
   star.classList.add("lit");
   star.setAttribute("role", "button");
   star.setAttribute("aria-label", "Открыть письмо");
   star.tabIndex = 0;
-  $("forest").querySelector("h2").textContent = "Нажми на звезду";
 }
 const openMail = () => { if ($("star").classList.contains("lit")) show("mail"); };
 $("star").onclick = openMail;
@@ -308,14 +316,18 @@ $("env").onclick = async () => {
   play(env, {transform:["translateY(0)","translateY(90px)"]}, 900);
   await play($("paper"), {transform:["translateY(0)","translateY(-105px)"]}, 900);
   await play(env, {opacity:[1,0], transform:["translateY(90px) scale(1)","translateY(60px) scale(1.25)"]}, 500);
+  const title = $("mail").querySelector("h2"), before = title.getBoundingClientRect().top;
   env.hidden = true;
   letter.hidden = false;
   letter.textContent = LETTER;           // меряем высоту всего листа
   letter.style.minHeight = letter.offsetHeight + "px";
   letter.textContent = "";
-  await play(letter, [
-    {opacity:0, transform:"scale(.6)"},
-    {opacity:1, transform:"scale(1)"}], 900);
+  // заголовок плавно переезжает на новое место, а лист мягко выплывает снизу
+  const soft = "cubic-bezier(.22,.7,.25,1)";
+  title.animate({transform:[`translateY(${before - title.getBoundingClientRect().top}px)`, "translateY(0px)"]}, {duration:1100, easing:soft});
+  await letter.animate([
+    {opacity:0, transform:"translateY(120px) scale(.94)"},
+    {opacity:1, transform:"translateY(0px) scale(1)"}], {duration:1600, easing:soft, fill:"backwards"}).finished;
   let i = 0;
   const type = () => {
     letter.textContent = LETTER.slice(0, ++i);
