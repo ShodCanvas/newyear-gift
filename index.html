@@ -291,7 +291,7 @@ let glowFrom = 0;
 function drawStar(){
   if (!glowFrom || $("stage").hidden) return;
   const star = $("star"), box = star.getBoundingClientRect();
-  const k = cv.width / cv.clientWidth, t = performance.now() - glowFrom;
+  const k = W / cv.clientWidth, t = performance.now() - glowFrom;
   const fade = +getComputedStyle($("stage")).opacity; // гаснет вместе с ёлкой
   const wave = ms => (1 - Math.cos(Math.PI*t/ms))/2;   // плавно 0 → 1 → 0
   c.save();
@@ -396,12 +396,17 @@ $("env").onclick = async () => {
   const env = $("env"), letter = $("letter");
   env.onclick = null;
   env.style.animation = "none";
+  // шрифт письма должен загрузиться до измерения высоты листа (ждём не дольше 3 с)
+  const fontReady = Promise.race([
+    document.fonts ? document.fonts.load("500 26px Caveat", LETTER).catch(() => {}) : null,
+    new Promise(done => setTimeout(done, 3000))]);
   const play = (el, frames, ms) => el.animate(frames, {duration:ms, easing:"cubic-bezier(.6,0,.3,1)", fill:"forwards"}).finished;
   await tween("seal", 0, 400);
   await tween("flap", -1, 700);
   play(env, {transform:["translateY(0)","translateY(90px)"]}, 900);
   await tween("paper", -105, 900);
   await play(env, {opacity:[1,0], transform:["translateY(90px) scale(1)","translateY(60px) scale(1.25)"]}, 500);
+  await fontReady;
   const title = $("mail").querySelector("h2"), before = title.getBoundingClientRect().top;
   env.hidden = true;
   letter.hidden = false;
@@ -417,16 +422,19 @@ $("env").onclick = async () => {
   let i = 0;
   const type = () => {
     letter.textContent = LETTER.slice(0, ++i);
-    if (i < LETTER.length) setTimeout(type, 45); else $("boom").hidden = false;
+    if (i < LETTER.length) setTimeout(type, 45); else { letter.style.minHeight = ""; $("boom").hidden = false; } // лист ровно по тексту
   };
   type();
 };
 
 // Снег и салют
 const cv = $("sky"), c = cv.getContext("2d");
+// W и H: условные единицы для снега и салюта; пикселей на холсте столько же, сколько на экране
+let W = 1, H = 1;
 const fit = () => {
-  const w = Math.max(1, Math.floor(cv.clientWidth / 2)), h = Math.max(1, Math.floor(cv.clientHeight / 2));
-  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  W = Math.max(1, Math.floor(cv.clientWidth / 2)); H = Math.max(1, Math.floor(cv.clientHeight / 2));
+  const m = 2 * Math.min(devicePixelRatio || 1, 2);
+  if (cv.width !== W*m || cv.height !== H*m) { cv.width = W*m; cv.height = H*m; c.setTransform(m, 0, 0, m, 0, 0); }
 };
 fit(); onresize = fit;
 const snow = Array.from({length:60}, () => ({x:Math.random(), y:Math.random(), r:Math.random()*2+1}));
@@ -435,7 +443,7 @@ const rnd = (a, b) => a + Math.random()*(b - a);
 // обычный взрыв: искры разлетаются и падают
 function burst(x, y, color){
   if (sparks.length > 350) return;
-  const power = Math.min(cv.width, cv.height)/90;
+  const power = Math.min(W, H)/90;
   for (let i = 0; i < 45; i++) {
     const a = rnd(0, 6.28), v = i < 30 ? rnd(.85, 1)*power : rnd(.1, .6)*power;
     sparks.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:rnd(60, 100), color:i % 7 ? color : "#fff", r:rnd(1.2, 2.6)});
@@ -444,7 +452,7 @@ function burst(x, y, color){
 // сердце из трёх контуров
 function heart(x, y){
   if (sparks.length > 350) return;
-  const size = Math.min(cv.width, cv.height)/38;
+  const size = Math.min(W, H)/38;
   [[1,"#ff3d71",70], [.88,"#ff7aa2",45], [1.1,"#ffd27a",30]].forEach(([k, color, n]) => {
     for (let i = 0; i < n; i++) {
       const t = i/n*6.283;
@@ -455,7 +463,7 @@ function heart(x, y){
   });
 }
 function launch(x, y, boom, color){
-  rockets.push({x, y:cv.height, ty:y, color, boom});
+  rockets.push({x, y:H, ty:y, color, boom});
 }
 function dot(x, y, r, color, alpha){
   c.fillStyle = color;
@@ -465,11 +473,11 @@ function draw(){
   // не стираем всё сразу, чтобы оставались хвосты
   c.globalCompositeOperation = "destination-out";
   c.globalAlpha = 1; c.fillStyle = sparks.length || rockets.length ? "rgba(0,0,0,.28)" : "#000";
-  c.fillRect(0, 0, cv.width, cv.height);
+  c.fillRect(0, 0, W, H);
   c.globalCompositeOperation = "lighter";
   for (const f of snow) {
     f.y = (f.y + f.r*.0006) % 1;
-    dot(f.x*cv.width, f.y*cv.height, f.r*.7, "#fff", .6);
+    dot(f.x*W, f.y*H, f.r*.7, "#fff", .6);
   }
   for (const k of rockets) {
     k.y -= Math.max(4, (k.y - k.ty)*.05);
@@ -498,8 +506,8 @@ draw();
 $("boom").onclick = () => {
   show("final");
   const last = $("last");
-  const big = () => launch(cv.width/2, parseFloat(document.documentElement.style.getPropertyValue("--h"))/4 - 2.5*Math.min(cv.width, cv.height)/38, heart, "#ff3d71");
-  const small = () => launch(rnd(.1, .9)*cv.width, rnd(.08, .35)*cv.height, burst, colors[Math.random()*colors.length|0]);
+  const big = () => launch(W/2, parseFloat(document.documentElement.style.getPropertyValue("--h"))/4 - 2.5*Math.min(W, H)/38, heart, "#ff3d71");
+  const small = () => launch(rnd(.1, .9)*W, rnd(.08, .35)*H, burst, colors[Math.random()*colors.length|0]);
   big();
   for (let i = 0; i < 4; i++) setTimeout(small, i*250);
   const say = text => {
